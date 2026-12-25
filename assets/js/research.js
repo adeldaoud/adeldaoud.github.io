@@ -10,16 +10,16 @@
   // Map coordinates in fractions of the width, then vertical positions in pixels.
   // Narrow screens use two columns. Short names label the mobile timeline.
   const themes = [
-    {id:'scarcity', name:'Political economy,\neconomic sociology\n& scarcity', short:'Pol. economy', color:'#17665f', x:.122, y:145, mobile:[0,0]},
-    {id:'poverty', name:'Global poverty\n& nutrition', short:'Poverty', color:'#994615', x:.369, y:138, mobile:[1,0]},
-    {id:'aid', name:'The IMF &\ndevelopment aid', short:'IMF & aid', color:'#ac3943', x:.616, y:141, mobile:[1,1]},
-    {id:'earth', name:'Computer vision,\nearth observation\n& poverty mapping', short:'Vision & EO', color:'#4b711e', x:.867, y:145, mobile:[1,2]},
-    {id:'health', name:'Disasters &\npopulation health', short:'Health', color:'#73528b', x:.218, y:308, mobile:[0,1]},
-    {id:'causal', name:'Causal machine learning', short:'Causal ML', color:'#135c88', x:.493, y:318, mobile:[0,2]},
-    {id:'text', name:'Language models\n& text analysis', short:'Text & AI', color:'#983057', x:.774, y:311, mobile:[.5,3]}
+    {id:'scarcity', name:'Political economy\nScarcity, abundance,\nand sufficiency', short:'Pol. economy', color:'#404f32', x:.122, y:145, mobile:[0,0]},
+    {id:'poverty', name:'Global poverty\n& nutrition', short:'Poverty', color:'#dd9c6e', x:.369, y:138, mobile:[1,0]},
+    {id:'aid', name:'The IMF &\ndevelopment aid', short:'IMF & aid', color:'#9b5031', x:.616, y:141, mobile:[1,1]},
+    {id:'earth', name:'Computer vision,\nearth observation\n& poverty mapping', short:'Vision & EO', color:'#758452', x:.867, y:145, mobile:[1,2]},
+    {id:'health', name:'Disasters &\npopulation health', short:'Health', color:'#9d8981', x:.218, y:308, mobile:[0,1]},
+    {id:'causal', name:'Causal machine learning', short:'Causal ML', color:'#252821', x:.493, y:318, mobile:[0,2]},
+    {id:'text', name:'Language models\n& text analysis', short:'Text & AI', color:'#705043', x:.774, y:311, mobile:[.5,3]}
   ];
   const byId = Object.fromEntries(themes.map(t => [t.id, t]));
-  const name = t => t.name.replaceAll('\n',' ');
+  const name = t => t.name.replace('Political economy\n', 'Political economy · ').replaceAll('\n',' ');
   const yearMin = papers.at(-1).year, yearMax = papers[0].year;
   const years = Array.from({length: yearMax - yearMin + 1}, (_,i) => yearMin + i);
   const chart = find('.atlas-chart'), tip = find('.atlas-tip');
@@ -184,13 +184,17 @@
     }
     body.prepend(tags, make('p','atlas-meta',metadata(p)));
     body.append(make('p','',p.authors));
-    if (p.url.endsWith('/j.ssresearch.2023.102973')) body.append(illustration('effects'));
-    if (p.url.endsWith('/s11205-023-03112-x')) body.append(illustration('earth'));
-    if (p.url.endsWith('/00491241251319291')) body.append(illustration('causal'));
+    // Reuse the same chart and links on the home map and in the catalogue.
+    const source = document.getElementById('paper-' + p.scholar);
+    const content = source.content || source;
+    const figure = content.querySelector('figure');
     const actions = make('div','atlas-links');
+    const access = content.querySelector('.paper-actions');
+    if (access) actions.append(...access.cloneNode(true).children);
     const scholar = 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=iCDKhFsAAAAJ&citation_for_view=iCDKhFsAAAAJ:' + encodeURIComponent(p.scholar);
     actions.append(link(p.status === 'working' ? 'View working paper' : 'View publication',p.url),link('Google Scholar', scholar));
     body.append(actions);
+    if (figure) body.append(figure.cloneNode(true));
     if (list.length < 2) return;
     const i = list.indexOf(p), nav = make('div','atlas-nav');
     const step = n => showWork(list[(i + n + list.length) % list.length], list, previous);
@@ -388,7 +392,7 @@
     const values = {
       view:view === 'papers' ? '' : view,
       q:find('.library-search input').value.trim(), theme:find('.lib-topic').value,
-      status:find('.lib-status').value, sort:find('.lib-sort').value
+      status:find('.lib-status').value, pdf:find('.lib-pdf').value, sort:find('.lib-sort').value
     };
     for (const [k,v] of Object.entries(values)) {
       if (!v || (k === 'sort' && v === 'featured')) url.searchParams.delete(k);
@@ -400,7 +404,7 @@
   function setupLibrary() {
     const input = find('.library-search input'), topic = find('.lib-topic');
     const status = find('.lib-status'), order = find('.lib-sort'), clear = find('.lib-reset');
-    const results = find('.library-results');
+    const results = find('.library-results'), available = find('.lib-pdf');
     const fold = value => value.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'')
       .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
     const records = papers.map(p => {
@@ -410,7 +414,7 @@
     });
     for (const t of themes) topic.add(new Option(name(t),t.id));
     input.value = params.get('q') || '';
-    for (const [key,select] of [['theme',topic],['status',status],['sort',order]]) {
+    for (const [key,select] of [['theme',topic],['status',status],['pdf',available],['sort',order]]) {
       const initial = params.get(key);
       if ([...select.options].some(o=>o.value === initial)) select.value = initial;
     }
@@ -421,18 +425,19 @@
       for (const {p,topics,haystack,node} of records) {
         const match = (!topic.value || topics.includes(topic.value))
           && (!status.value || status.value === p.status)
+          && (!available.value || !!p.pdf === (available.value === '1'))
           && words.every(word => haystack.includes(word));
         node.hidden = !match;
         if (match) count++;
       }
       find('.library-row [role=status]').textContent = count + ' of ' + papers.length + ' works';
       find('.lib-empty').hidden = count !== 0;
-      clear.hidden = !(input.value || topic.value || status.value);
+      clear.hidden = !(input.value || topic.value || status.value || available.value);
       saveState();
     }
     function sort() {
       records.sort(({p:a},{p:b}) => {
-        if (order.value === 'featured' && !!a.figure !== !!b.figure) return a.figure ? -1 : 1;
+        if (order.value === 'featured' && !!a.selection !== !!b.selection) return a.selection ? -1 : 1;
         return (order.value === 'oldest' ? a.year-b.year : b.year-a.year) || a.title.localeCompare(b.title);
       });
       results.append(...records.map(r=>r.node));
@@ -440,10 +445,11 @@
     }
     input.oninput = filter;
     topic.onchange = filter;
-    status.onchange = filter;
+    status.onchange = available.onchange = filter;
     order.onchange = sort;
     clear.onclick = () => {
       input.value = topic.value = status.value = '';
+      available.value = '';
       filter();
       input.focus();
     };

@@ -2,6 +2,7 @@
 
 // Header
 .site-header {
+  font-family: $font-primary;
   background-color: $raft-bg;
   border-bottom: 1px solid darken($raft-bg, 10%);
   position: sticky;
@@ -21,8 +22,8 @@
 }
 
 .site-title {
-  font-family: $font-serif;
-  font-size: 1.5rem;
+  font-family: $font-primary;
+  font-size: 1.75rem;
   font-weight: 700;
   color: $raft-fg;
   text-decoration: none;
@@ -68,7 +69,8 @@
 
 // Footer
 .site-footer {
-  background-color: darken($raft-bg, 5%);
+  font-family: $font-primary;
+  background-color: #f1f3ee;
   border-top: 1px solid darken($raft-bg, 10%);
   padding: $spacing-unit * 2 $spacing-unit * 1.5;
 }

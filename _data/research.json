@@ -12,7 +12,29 @@
     "keywords": [
       "Hunger",
       "Food security"
-    ]
+    ],
+    "pdf": "https://www.hetecon.net/wp-content/uploads/2019/09/DAOUD_A._-_Quasi_Scarcity_and_lobal_Hunger.pdf",
+    "selection": "scarcity",
+    "position": 3,
+    "visual": {
+      "kind": "bars",
+      "title": "Undernourishment, c. 2002",
+      "rows": [
+        [
+          "Sub-Saharan Africa",
+          33
+        ],
+        [
+          "Asia¹",
+          16
+        ],
+        [
+          "Worldwide",
+          14
+        ]
+      ],
+      "note": "Table 1 · ¹ Excludes the Middle East."
+    }
   },
   {
     "scholar": "u-x6o8ySG0sC",
@@ -26,7 +48,22 @@
     "keywords": [
       "Economic theory",
       "Malthus"
-    ]
+    ],
+    "visual": {
+      "kind": "comparison",
+      "title": "Two views of scarcity",
+      "rows": [
+        [
+          "Robbins",
+          "Competing uses"
+        ],
+        [
+          "Malthus",
+          "Population and food"
+        ]
+      ],
+      "note": "Where does culture enter?"
+    }
   },
   {
     "scholar": "9yKSN-GCB0IC",
@@ -40,7 +77,17 @@
     "keywords": [
       "Material simplicity",
       "Consumption"
-    ]
+    ],
+    "visual": {
+      "kind": "flow",
+      "title": "Material simplicity",
+      "rows": [
+        "Wants",
+        "Voluntary restraint",
+        "Fewer material wants"
+      ],
+      "note": "A change on the demand side"
+    }
   },
   {
     "scholar": "qjMakFHDy7sC",
@@ -54,7 +101,26 @@
     "keywords": [
       "Education",
       "Preferences"
-    ]
+    ],
+    "visual": {
+      "kind": "table",
+      "title": "How students form wants",
+      "rows": [
+        [
+          "Practical choices",
+          "What fits?"
+        ],
+        [
+          "Habitus",
+          "What feels natural?"
+        ],
+        [
+          "Reflexivity",
+          "What do I value?"
+        ]
+      ],
+      "note": "Three ways to read a choice"
+    }
   },
   {
     "scholar": "3fE2CSJIrl8C",
@@ -68,7 +134,24 @@
     "keywords": [
       "Economic sociology",
       "Social theory"
-    ]
+    ],
+    "pdf": "https://gup.ub.gu.se/file/136428",
+    "edition": "Author version",
+    "visual": {
+      "kind": "sequence",
+      "title": "Economic sociology",
+      "rows": [
+        [
+          "Old",
+          "Classical perspectives"
+        ],
+        [
+          "New",
+          "Contemporary debates"
+        ]
+      ],
+      "note": "Two traditions in dialogue"
+    }
   },
   {
     "scholar": "d1gkVwhDpl0C",
@@ -82,7 +165,23 @@
     "keywords": [
       "Intellectual property",
       "Goods"
-    ]
+    ],
+    "pdf": "https://www.triple-c.at/index.php/tripleC/article/download/288/347",
+    "visual": {
+      "kind": "comparison",
+      "title": "What can circulate?",
+      "rows": [
+        [
+          "Information",
+          "Digital copies"
+        ],
+        [
+          "Objects",
+          "Physical goods"
+        ]
+      ],
+      "note": "The scope of free culture"
+    }
   },
   {
     "scholar": "QIV2ME_5wuYC",
@@ -96,11 +195,26 @@
     "keywords": [
       "Artificial scarcity",
       "Consumption"
-    ]
+    ],
+    "visual": {
+      "kind": "comparison",
+      "title": "Limits on access",
+      "rows": [
+        [
+          "Supply",
+          "Too little available"
+        ],
+        [
+          "Restriction",
+          "Access withheld"
+        ]
+      ],
+      "note": "Two sources of scarcity"
+    }
   },
   {
     "scholar": "TFP_iSt0sucC",
-    "theme": "scarcity",
+    "theme": "text",
     "year": 2016,
     "title": "How much do sociologists write about economic topics? Using big data to test some conventional views in economic sociology, 1890 to 2014",
     "authors": "Adel Daoud, Sebastian Kohl",
@@ -109,8 +223,29 @@
     "url": "https://hdl.handle.net/10419/141452",
     "keywords": [
       "Sociology",
-      "Text analysis"
-    ]
+      "Text analysis",
+      "Topic modelling"
+    ],
+    "pdf": "https://www.econstor.eu/bitstream/10419/141452/1/860186253.pdf",
+    "visual": {
+      "kind": "table",
+      "title": "A century of sociology",
+      "rows": [
+        [
+          "Coverage",
+          "1890–2014"
+        ],
+        [
+          "Journals",
+          "157"
+        ],
+        [
+          "Articles",
+          "142,040"
+        ]
+      ],
+      "note": "JSTOR corpus · Topic modelling"
+    }
   },
   {
     "scholar": "JV2RwH3_ST0C",
@@ -124,7 +259,23 @@
     "keywords": [
       "Bounded rationality",
       "Herbert Simon"
-    ]
+    ],
+    "pdf": "https://pure.mpg.de/rest/items/item_2376597_6/component/file_2639396/content",
+    "visual": {
+      "kind": "comparison",
+      "title": "How routines persist",
+      "rows": [
+        [
+          "Simon",
+          "Cognition"
+        ],
+        [
+          "Practice theory",
+          "Social practices"
+        ]
+      ],
+      "note": "Where does reflection enter?"
+    }
   },
   {
     "scholar": "YFjsv_pBGBYC",
@@ -138,7 +289,25 @@
     "keywords": [
       "Famine",
       "Amartya Sen"
-    ]
+    ],
+    "pdf": "https://pure.mpg.de/rest/items/item_2434041_5/component/file_3030569/content",
+    "selection": "scarcity",
+    "position": 2,
+    "visual": {
+      "kind": "comparison",
+      "title": "Bengal famine · 1943",
+      "rows": [
+        [
+          "Availability",
+          "How much food was there?"
+        ],
+        [
+          "Entitlement",
+          "Who could obtain it?"
+        ]
+      ],
+      "note": "Two mechanisms can coexist."
+    }
   },
   {
     "scholar": "GnPB-g6toBAC",
@@ -152,7 +321,28 @@
     "keywords": [
       "Sufficiency",
       "Ecological economics"
-    ]
+    ],
+    "selection": "scarcity",
+    "position": 1,
+    "visual": {
+      "kind": "balance",
+      "title": "Resources relative to wants",
+      "rows": [
+        [
+          "Scarcity",
+          2
+        ],
+        [
+          "Sufficiency",
+          4
+        ],
+        [
+          "Abundance",
+          6
+        ]
+      ],
+      "note": "Illustration · Four units wanted"
+    }
   },
   {
     "scholar": "NhqRSupF_l8C",
@@ -167,7 +357,23 @@
     "keywords": [
       "Amartya Sen",
       "Capability approach"
-    ]
+    ],
+    "pdf": "https://sanjayreddy.org/wp-content/uploads/2021/12/entitlements_and_capabilities.pdf",
+    "visual": {
+      "kind": "comparison",
+      "title": "Two questions of access",
+      "rows": [
+        [
+          "Entitlements",
+          "What can I command?"
+        ],
+        [
+          "Capabilities",
+          "What can I do or be?"
+        ]
+      ],
+      "note": "A comparison of Sen’s concepts"
+    }
   },
   {
     "scholar": "f2IySw72cVMC",
@@ -181,7 +387,29 @@
     "keywords": [
       "Social exchange",
       "Abundance"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2010.02658",
+    "canFetch": true,
+    "edition": "Preprint",
+    "visual": {
+      "kind": "table",
+      "title": "Resources in exchange",
+      "rows": [
+        [
+          "Below wants",
+          "Scarcity"
+        ],
+        [
+          "Meet wants",
+          "Sufficiency"
+        ],
+        [
+          "Exceed wants",
+          "Abundance"
+        ]
+      ],
+      "note": "Three possible relations"
+    }
   },
   {
     "scholar": "bFI3QPDXJZMC",
@@ -195,7 +423,22 @@
     "keywords": [
       "Critical realism",
       "Herbert Simon"
-    ]
+    ],
+    "visual": {
+      "kind": "comparison",
+      "title": "Decisions and structures",
+      "rows": [
+        [
+          "Simon",
+          "Limits on reasoning"
+        ],
+        [
+          "Critical realism",
+          "Social structures"
+        ]
+      ],
+      "note": "Two perspectives on action"
+    }
   },
   {
     "scholar": "uWQEDVKXjbEC",
@@ -209,7 +452,24 @@
     "keywords": [
       "Ecological economics",
       "Abundance"
-    ]
+    ],
+    "pdf": "https://osf.io/7xbv9/download",
+    "edition": "Author version",
+    "visual": {
+      "kind": "balance",
+      "title": "Abundance",
+      "rows": [
+        [
+          "Wants",
+          4
+        ],
+        [
+          "Resources",
+          6
+        ]
+      ],
+      "note": "Illustration · Two units in surplus"
+    }
   },
   {
     "scholar": "5ugPr518TE4C",
@@ -223,7 +483,22 @@
     "keywords": [
       "Famine",
       "Food security"
-    ]
+    ],
+    "visual": {
+      "kind": "comparison",
+      "title": "Explaining famine",
+      "rows": [
+        [
+          "Food supply",
+          "Availability"
+        ],
+        [
+          "Access to food",
+          "Entitlements"
+        ]
+      ],
+      "note": "A theoretical debate"
+    }
   },
   {
     "scholar": "SP6oXDckpogC",
@@ -237,7 +512,24 @@
     "keywords": [
       "Ecological economics",
       "Scarcity"
-    ]
+    ],
+    "pdf": "https://osf.io/snq6u/download",
+    "edition": "Author version",
+    "visual": {
+      "kind": "balance",
+      "title": "Scarcity",
+      "rows": [
+        [
+          "Wants",
+          4
+        ],
+        [
+          "Resources",
+          2
+        ]
+      ],
+      "note": "Illustration · Two units short"
+    }
   },
   {
     "scholar": "u5HHmVD_uO8C",
@@ -251,7 +543,26 @@
     "keywords": [
       "Child poverty",
       "Governance"
-    ]
+    ],
+    "visual": {
+      "kind": "table",
+      "title": "Cross-country comparison",
+      "rows": [
+        [
+          "Countries",
+          "68"
+        ],
+        [
+          "Context",
+          "Public services"
+        ],
+        [
+          "Outcome",
+          "Child deprivation"
+        ]
+      ],
+      "note": "Low- and middle-income countries"
+    }
   },
   {
     "scholar": "YOwf2qJgpHMC",
@@ -265,7 +576,27 @@
     "keywords": [
       "India",
       "Governance"
-    ]
+    ],
+    "pdf": "https://pure.mpg.de/rest/items/item_2246274_3/component/file_2339860/content",
+    "visual": {
+      "kind": "table",
+      "title": "Governance in India",
+      "rows": [
+        [
+          "Institutions",
+          "Government quality"
+        ],
+        [
+          "Public office",
+          "Corruption"
+        ],
+        [
+          "Children",
+          "Absolute poverty"
+        ]
+      ],
+      "note": "Three dimensions of the study"
+    }
   },
   {
     "scholar": "-f6ydRqryjwC",
@@ -280,7 +611,29 @@
     "keywords": [
       "Climate change",
       "Natural disasters"
-    ]
+    ],
+    "pdf": "/assets/papers/2016-child-poverty-governance-and-disasters.pdf",
+    "visual": {
+      "kind": "table",
+      "title": "Poverty after disasters",
+      "rows": [
+        [
+          "Countries",
+          "67"
+        ],
+        [
+          "Exposure",
+          "Natural disasters"
+        ],
+        [
+          "Context",
+          "Governance"
+        ]
+      ],
+      "note": "Outcome · Absolute child poverty"
+    },
+    "sourcePdf": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0153296&type=printable",
+    "license": "by"
   },
   {
     "scholar": "Wp0gIr-vW9MC",
@@ -294,7 +647,24 @@
     "keywords": [
       "Food prices",
       "Undernutrition"
-    ]
+    ],
+    "pdf": "https://orca.cardiff.ac.uk/id/eprint/95038/1/1-s2.0-S0277953615302446-main.pdf",
+    "visual": {
+      "kind": "comparison",
+      "title": "Undernutrition",
+      "rows": [
+        [
+          "Markets",
+          "Rising food prices"
+        ],
+        [
+          "Households",
+          "Unequal resources"
+        ]
+      ],
+      "note": "Two dimensions of access to food"
+    },
+    "requestBackup": true
   },
   {
     "scholar": "BqipwSGYUEgC",
@@ -309,7 +679,27 @@
     "keywords": [
       "Minimum wage",
       "Child health"
-    ]
+    ],
+    "pdf": "https://www.worldpolicycenter.org/sites/default/files/2023-10/The%20Association%20of%20Minimum%20Wage%20Change%20on%20Child%20Nutritional%20Status%20in%20LMICs%20_%20A%20quasi-experimental%20multi-country%20study.pdf",
+    "visual": {
+      "kind": "table",
+      "title": "Child nutrition",
+      "rows": [
+        [
+          "Height for age",
+          "Stunting"
+        ],
+        [
+          "Weight for height",
+          "Wasting"
+        ],
+        [
+          "Weight for age",
+          "Underweight"
+        ]
+      ],
+      "note": "Children under five · Selected measures"
+    }
   },
   {
     "scholar": "RYcK_YlVTxYC",
@@ -324,7 +714,25 @@
     "keywords": [
       "Nigeria",
       "Treatment heterogeneity"
-    ]
+    ],
+    "pdf": "/assets/papers/2019-maternal-agency-and-child-poverty.pdf",
+    "visual": {
+      "kind": "sequence",
+      "title": "Maternal agency in Nigeria",
+      "rows": [
+        [
+          "2008",
+          "First DHS survey"
+        ],
+        [
+          "2013",
+          "Second DHS survey"
+        ]
+      ],
+      "note": "25,917 children and their mothers"
+    },
+    "sourcePdf": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0208937&type=printable",
+    "license": "by"
   },
   {
     "scholar": "ns9cj8rnVeAC",
@@ -339,7 +747,26 @@
     "keywords": [
       "Food prices",
       "Obesity"
-    ]
+    ],
+    "visual": {
+      "kind": "table",
+      "title": "Food prices and obesity",
+      "rows": [
+        [
+          "Years",
+          "2000–2014"
+        ],
+        [
+          "Countries",
+          "31"
+        ],
+        [
+          "Population",
+          "Women"
+        ]
+      ],
+      "note": "Longitudinal study"
+    }
   },
   {
     "scholar": "NaGl4SEjCO4C",
@@ -353,7 +780,25 @@
     "keywords": [
       "India",
       "Caste"
-    ]
+    ],
+    "pdf": "https://orca.cardiff.ac.uk/id/eprint/115503/1/Daoud%20and%20Nandy%20-%20Implications%20of%20the%20Politics%20of%20Caste%20and%20Class%20on%20Child%20Poverty%20in%20India.pdf",
+    "edition": "Author version",
+    "visual": {
+      "kind": "comparison",
+      "title": "Child poverty in India",
+      "rows": [
+        [
+          "Caste",
+          "Social position"
+        ],
+        [
+          "Class",
+          "Economic position"
+        ]
+      ],
+      "note": "Two dimensions of inequality"
+    },
+    "requestBackup": true
   },
   {
     "scholar": "08ZZubdj9fEC",
@@ -368,7 +813,20 @@
     "keywords": [
       "Sweden",
       "Social assistance"
-    ]
+    ],
+    "pdf": "/assets/papers/2026-neighbourhoods-and-social-assistance.pdf",
+    "visual": {
+      "kind": "flow",
+      "title": "A mediation question",
+      "rows": [
+        "Social assistance",
+        "Neighbourhood disadvantage",
+        "Later assistance"
+      ],
+      "note": "Sweden · Proposed pathway"
+    },
+    "sourcePdf": "https://research.chalmers.se/publication/546567/file/546567_Fulltext.pdf",
+    "license": "by"
   },
   {
     "scholar": "NMxIlDl6LWMC",
@@ -384,10 +842,23 @@
       "IMF",
       "Child health"
     ],
-    "figure": {
-      "file": "imf-child-poverty-map.png",
-      "alt": "World map showing child poverty in the countries studied",
-      "credit": "Related work by Daoud & Johansson (2019)"
+    "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5488917/pdf/pnas.201617353.pdf",
+    "selection": "imf",
+    "position": 1,
+    "visual": {
+      "kind": "bars",
+      "title": "Lower odds of malnutrition",
+      "rows": [
+        [
+          "Without IMF programme",
+          38
+        ],
+        [
+          "With IMF programme",
+          21
+        ]
+      ],
+      "note": "Educated vs. uneducated households · Rural children"
     }
   },
   {
@@ -402,7 +873,28 @@
     "keywords": [
       "Health spending",
       "Military expenditure"
-    ]
+    ],
+    "pdf": "https://eprints.gla.ac.uk/172869/7/172869.pdf",
+    "edition": "Author version",
+    "visual": {
+      "kind": "table",
+      "title": "Before the Arab Spring",
+      "rows": [
+        [
+          "Period",
+          "1995–2011"
+        ],
+        [
+          "Security",
+          "Military spending"
+        ],
+        [
+          "Public services",
+          "Health spending"
+        ]
+      ],
+      "note": "Panel study"
+    }
   },
   {
     "scholar": "lSLTfruPkqcC",
@@ -416,7 +908,30 @@
     "keywords": [
       "IMF",
       "Food security"
-    ]
+    ],
+    "pdf": "https://eprints.gla.ac.uk/177688/7/177688.pdf",
+    "edition": "Author version",
+    "selection": "imf",
+    "position": 3,
+    "visual": {
+      "kind": "table",
+      "title": "Food and agriculture",
+      "rows": [
+        [
+          "Loan conditions",
+          "1,105 / 58,406"
+        ],
+        [
+          "Programmes",
+          "332 / 781"
+        ],
+        [
+          "Countries",
+          "100 / 131"
+        ]
+      ],
+      "note": "IMF interventions · 1980–2014"
+    }
   },
   {
     "scholar": "J_g5lzvAfSwC",
@@ -431,7 +946,30 @@
     "keywords": [
       "IMF",
       "Austerity"
-    ]
+    ],
+    "pdf": "https://eprints.gla.ac.uk/173356/7/173356.pdf",
+    "edition": "Author version",
+    "selection": "imf",
+    "position": 2,
+    "visual": {
+      "kind": "table",
+      "title": "IMF policy and child health",
+      "rows": [
+        [
+          "Period",
+          "1980–2014"
+        ],
+        [
+          "Countries",
+          "Up to 128"
+        ],
+        [
+          "Policy areas",
+          "4"
+        ]
+      ],
+      "note": "Health spending, vaccination and child mortality"
+    }
   },
   {
     "scholar": "EUQCXRtRnyEC",
@@ -446,7 +984,28 @@
     "keywords": [
       "Sovereign debt",
       "Child mortality"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2012.14941",
+    "canFetch": true,
+    "visual": {
+      "kind": "table",
+      "title": "Sovereign debt crises",
+      "rows": [
+        [
+          "Countries",
+          "57"
+        ],
+        [
+          "Years",
+          "1990–2015"
+        ],
+        [
+          "Outcome",
+          "Child mortality"
+        ]
+      ],
+      "note": "Demographic and Health Surveys"
+    }
   },
   {
     "scholar": "p2g8aNsByqUC",
@@ -460,7 +1019,19 @@
     "keywords": [
       "IMF",
       "Education"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2201.00013",
+    "canFetch": true,
+    "visual": {
+      "kind": "flow",
+      "title": "Education policy",
+      "rows": [
+        "IMF conditions",
+        "Education systems",
+        "School completion"
+      ],
+      "note": "A policy evaluation question"
+    }
   },
   {
     "scholar": "l7t_Zn2s7bgC",
@@ -474,7 +1045,35 @@
     "keywords": [
       "IMF",
       "Distributive justice"
-    ]
+    ],
+    "pdf": "/assets/papers/2022-imf-fairness.pdf",
+    "selection": "imf",
+    "position": 4,
+    "visual": {
+      "kind": "table",
+      "title": "What counts as fair?",
+      "rows": [
+        [
+          "Maximization",
+          "Total welfare"
+        ],
+        [
+          "Equality",
+          "Smaller gaps"
+        ],
+        [
+          "Priority",
+          "The worse off"
+        ],
+        [
+          "Sufficiency",
+          "A minimum for all"
+        ]
+      ],
+      "note": "Four distributive principles"
+    },
+    "sourcePdf": "https://research.chalmers.se/publication/530324/file/530324_Fulltext.pdf",
+    "license": "by-nc-nd"
   },
   {
     "scholar": "bnK-pcrLprsC",
@@ -491,11 +1090,30 @@
       "Child poverty",
       "Austerity"
     ],
-    "figure": {
-      "file": "imf-effect-histogram.png",
-      "alt": "Distribution of estimated IMF programme effects across children",
-      "credit": "Related work by Daoud & Johansson (2019)"
-    }
+    "pdf": "/assets/papers/2024-austerity-and-children.pdf",
+    "selection": "health",
+    "position": 2,
+    "visual": {
+      "kind": "bars",
+      "title": "Children facing deprivation",
+      "rows": [
+        [
+          "Shelter",
+          51
+        ],
+        [
+          "Sanitation",
+          28
+        ],
+        [
+          "Water",
+          24
+        ]
+      ],
+      "note": "Table 1 · Children under 18, by measure"
+    },
+    "sourcePdf": "https://research.chalmers.se/publication/539386/file/539386_Fulltext.pdf",
+    "license": "by-nc-nd"
   },
   {
     "scholar": "uLbwQdceFCQC",
@@ -511,7 +1129,29 @@
       "China",
       "World Bank",
       "Foreign aid"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2509.25648",
+    "canFetch": true,
+    "edition": "Preprint",
+    "visual": {
+      "kind": "table",
+      "title": "China and the World Bank",
+      "rows": [
+        [
+          "Neighbourhoods",
+          "9,899"
+        ],
+        [
+          "Countries",
+          "36"
+        ],
+        [
+          "Period",
+          "2002–2013"
+        ]
+      ],
+      "note": "Development projects in Africa"
+    }
   },
   {
     "scholar": "fEOibwPWpKIC",
@@ -526,7 +1166,28 @@
     "keywords": [
       "Foreign aid",
       "Difference-in-differences"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2606.06651",
+    "canFetch": true,
+    "visual": {
+      "kind": "table",
+      "title": "Development aid panel",
+      "rows": [
+        [
+          "DHS clusters",
+          "2,166"
+        ],
+        [
+          "Countries",
+          "35"
+        ],
+        [
+          "Period",
+          "2002–2013"
+        ]
+      ],
+      "note": "Staggered project starts"
+    }
   },
   {
     "scholar": "eflP2zaiRacC",
@@ -547,7 +1208,12 @@
       "alt": "Three Indian villages seen by Landsat and located on a map",
       "credit": "Daoud et al., Fig. 2",
       "source": "https://doi.org/10.1007/s11205-023-03112-x"
-    }
+    },
+    "pdf": "/assets/papers/2023-satellite-images-and-living-standards-in-india.pdf",
+    "selection": "earth",
+    "position": 1,
+    "sourcePdf": "https://research.chalmers.se/publication/535671/file/535671_Fulltext.pdf",
+    "license": "by"
   },
   {
     "scholar": "V3AGJWp-ZtQC",
@@ -563,7 +1229,25 @@
       "Satellite imagery",
       "IWI"
     ],
-    "globe": true
+    "globe": true,
+    "pdf": "https://www.ijcai.org/proceedings/2023/0684.pdf",
+    "selection": "earth",
+    "position": 3,
+    "visual": {
+      "kind": "bars",
+      "title": "Wealth variation explained",
+      "rows": [
+        [
+          "Held-out countries",
+          72
+        ],
+        [
+          "Held-out periods",
+          75
+        ]
+      ],
+      "note": "Satellite time series · Africa, 1990–2019"
+    }
   },
   {
     "scholar": "tKAzc9rXhukC",
@@ -584,7 +1268,10 @@
       "alt": "Original and smooth-tiled predictions of urban and rural settlements",
       "credit": "Kakooei et al., Fig. 7b",
       "source": "https://arxiv.org/abs/2411.02935"
-    }
+    },
+    "pdf": "https://arxiv.org/pdf/2411.02935",
+    "canFetch": true,
+    "edition": "Preprint"
   },
   {
     "scholar": "WA5NYHcadZ8C",
@@ -598,7 +1285,24 @@
     "keywords": [
       "Uncertainty",
       "Satellite imagery"
-    ]
+    ],
+    "selection": "earth",
+    "position": 2,
+    "visual": {
+      "kind": "comparison",
+      "title": "Choosing training data",
+      "rows": [
+        [
+          "Accuracy",
+          "How close is the estimate?"
+        ],
+        [
+          "Uncertainty",
+          "How reliable is its range?"
+        ]
+      ],
+      "note": "Two criteria for comparing source countries"
+    }
   },
   {
     "scholar": "kzcrU_BdoSEC",
@@ -612,7 +1316,28 @@
     "keywords": [
       "Satellite imagery",
       "Graph neural networks"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2511.01408",
+    "canFetch": true,
+    "visual": {
+      "kind": "table",
+      "title": "Mapping material wealth",
+      "rows": [
+        [
+          "DHS surveys",
+          "37"
+        ],
+        [
+          "Countries",
+          "25"
+        ],
+        [
+          "Clusters",
+          "≈16,600"
+        ]
+      ],
+      "note": "Sub-Saharan Africa · 2017–2023"
+    }
   },
   {
     "scholar": "UHK10RUVsp4C",
@@ -627,7 +1352,24 @@
     "keywords": [
       "Vision-language models",
       "AI"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2508.01109",
+    "canFetch": true,
+    "visual": {
+      "kind": "comparison",
+      "title": "Signals of wealth",
+      "rows": [
+        [
+          "Vision",
+          "Satellite images"
+        ],
+        [
+          "Language",
+          "Text representations"
+        ]
+      ],
+      "note": "About 60,000 DHS clusters"
+    }
   },
   {
     "scholar": "9vf0nzSNQJEC",
@@ -641,7 +1383,19 @@
     "keywords": [
       "Wavelets",
       "Poverty mapping"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2411.02855",
+    "canFetch": true,
+    "visual": {
+      "kind": "flow",
+      "title": "Within a year",
+      "rows": [
+        "Satellite time series",
+        "Wavelet decomposition",
+        "Poverty estimates"
+      ],
+      "note": "Separating time scales"
+    }
   },
   {
     "scholar": "nrtMV_XWKgEC",
@@ -656,7 +1410,20 @@
       "Air pollution",
       "IWI",
       "NO2"
-    ]
+    ],
+    "pdf": "/assets/papers/2026-nitrogen-dioxide-and-wealth.pdf",
+    "visual": {
+      "kind": "flow",
+      "title": "Estimating air pollution",
+      "rows": [
+        "International Wealth Index",
+        "Convolutional network",
+        "NO₂ column density"
+      ],
+      "note": "From wealth to nitrogen dioxide"
+    },
+    "sourcePdf": "https://research.chalmers.se/publication/554672/file/554672_Fulltext.pdf",
+    "license": "by"
   },
   {
     "scholar": "XD-gHx7UXLsC",
@@ -670,7 +1437,24 @@
     "keywords": [
       "Forced displacement",
       "Transfer learning"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2609.15773",
+    "canFetch": true,
+    "visual": {
+      "kind": "bars",
+      "title": "Variation explained, up to",
+      "rows": [
+        [
+          "Grids intersecting camps",
+          66
+        ],
+        [
+          "Other grids",
+          41
+        ]
+      ],
+      "note": "Socioeconomic outcomes · Transfer learning"
+    }
   },
   {
     "scholar": "VLnqNzywnoUC",
@@ -684,7 +1468,24 @@
     "keywords": [
       "Uncertainty",
       "Satellite imagery"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2608.23322",
+    "canFetch": true,
+    "visual": {
+      "kind": "comparison",
+      "title": "Reading a poverty map",
+      "rows": [
+        [
+          "Point estimate",
+          "What is the predicted level?"
+        ],
+        [
+          "Uncertainty",
+          "How precise is it?"
+        ]
+      ],
+      "note": "Two inputs for policy decisions"
+    }
   },
   {
     "scholar": "j8SEvjWlNXcC",
@@ -699,7 +1500,22 @@
       "Conflict",
       "Inequality",
       "Satellite imagery"
-    ]
+    ],
+    "visual": {
+      "kind": "comparison",
+      "title": "Conflict and inequality",
+      "rows": [
+        [
+          "Onset",
+          "Does conflict start?"
+        ],
+        [
+          "Persistence",
+          "Does it continue?"
+        ]
+      ],
+      "note": "Horizontal inequality in Africa"
+    }
   },
   {
     "scholar": "JoZmwDi-zQgC",
@@ -714,7 +1530,29 @@
     "keywords": [
       "Earth observation",
       "Causal inference"
-    ]
+    ],
+    "pdf": "/assets/papers/2026-earth-observation-and-causal-inference-review.pdf",
+    "visual": {
+      "kind": "table",
+      "title": "Initial review search",
+      "rows": [
+        [
+          "Journal papers",
+          "101"
+        ],
+        [
+          "Preprints",
+          "41"
+        ],
+        [
+          "Databases",
+          "3"
+        ]
+      ],
+      "note": "2011 to August 2024"
+    },
+    "sourcePdf": "https://research.chalmers.se/publication/555230/file/555230_Fulltext.pdf",
+    "license": "by-nc-nd"
   },
   {
     "scholar": "nb7KW1ujOQ8C",
@@ -728,7 +1566,26 @@
     "keywords": [
       "Mental health",
       "Aging"
-    ]
+    ],
+    "visual": {
+      "kind": "table",
+      "title": "Social participation",
+      "rows": [
+        [
+          "Population",
+          "Older adults"
+        ],
+        [
+          "Exposure",
+          "Participation over time"
+        ],
+        [
+          "Outcome",
+          "Depressive symptoms"
+        ]
+      ],
+      "note": "A sustained exposure"
+    }
   },
   {
     "scholar": "dshw04ExmUIC",
@@ -743,7 +1600,33 @@
     "keywords": [
       "Disasters",
       "Cognitive decline"
-    ]
+    ],
+    "pdf": "/assets/papers/2021-cognitive-disability-after-disaster.pdf",
+    "selection": "health",
+    "position": 1,
+    "visual": {
+      "kind": "interval",
+      "title": "Home loss and disability",
+      "rows": [
+        [
+          "2013",
+          0.1,
+          0.07,
+          0.13
+        ],
+        [
+          "2016",
+          0.14,
+          0.1,
+          0.18
+        ]
+      ],
+      "note": "Difference in cognitive disability score (0–7) · 95% CI",
+      "min": 0,
+      "max": 0.2
+    },
+    "sourcePdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8480922.1/PMC8480922.1.pdf",
+    "license": "by"
   },
   {
     "scholar": "B3FOqHPlNUQC",
@@ -758,7 +1641,43 @@
       "Japan",
       "Tsunami",
       "Home loss"
-    ]
+    ],
+    "pdf": "https://research.chalmers.se/publication/549126/file/549126_Fulltext.pdf",
+    "selection": "health",
+    "position": 3,
+    "visual": {
+      "kind": "interval",
+      "title": "Nine years after home loss",
+      "rows": [
+        [
+          "Stress¹",
+          0.5,
+          0.35,
+          0.65
+        ],
+        [
+          "Sleepiness",
+          0.38,
+          0.21,
+          0.54
+        ],
+        [
+          "Trust",
+          -0.36,
+          -0.53,
+          -0.18
+        ],
+        [
+          "Attachment",
+          -0.6,
+          -0.75,
+          -0.45
+        ]
+      ],
+      "note": "Standardized differences · 95% CI · ¹ Posttraumatic stress",
+      "min": -0.8,
+      "max": 0.8
+    }
   },
   {
     "scholar": "OU6Ihb5iCvQC",
@@ -773,7 +1692,29 @@
     "keywords": [
       "Disasters",
       "Mental health"
-    ]
+    ],
+    "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9102396/pdf/nihms-1799814.pdf",
+    "edition": "Author version",
+    "visual": {
+      "kind": "table",
+      "title": "After a disaster",
+      "rows": [
+        [
+          "Exposure",
+          "Trauma"
+        ],
+        [
+          "Outcome",
+          "Mental health"
+        ],
+        [
+          "Question",
+          "Who is most affected?"
+        ]
+      ],
+      "note": "Heterogeneity across survivors"
+    },
+    "requestBackup": true
   },
   {
     "scholar": "8AbLer7MMksC",
@@ -788,7 +1729,27 @@
     "keywords": [
       "Trauma",
       "Disability"
-    ]
+    ],
+    "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308508/pdf/kwac187.pdf",
+    "visual": {
+      "kind": "table",
+      "title": "Functional limitations",
+      "rows": [
+        [
+          "Exposure",
+          "Disaster trauma"
+        ],
+        [
+          "Follow-up",
+          "Daily functioning"
+        ],
+        [
+          "Method",
+          "Machine learning"
+        ]
+      ],
+      "note": "Variation across survivors"
+    }
   },
   {
     "scholar": "rO6llkc54NcC",
@@ -802,7 +1763,17 @@
     "keywords": [
       "Health inequalities",
       "Height"
-    ]
+    ],
+    "visual": {
+      "kind": "flow",
+      "title": "Predicting women’s height",
+      "rows": [
+        "Socioeconomic measures",
+        "Machine learning",
+        "Predicted height"
+      ],
+      "note": "A prediction task"
+    }
   },
   {
     "scholar": "P5F9QuxV20EC",
@@ -817,7 +1788,29 @@
     "keywords": [
       "Social determinants of health",
       "Machine learning"
-    ]
+    ],
+    "pdf": "/assets/papers/2021-machine-learning-and-social-determinants-of-health.pdf",
+    "visual": {
+      "kind": "sequence",
+      "title": "Screening the literature",
+      "rows": [
+        [
+          "154",
+          "Full texts assessed"
+        ],
+        [
+          "72",
+          "Excluded after review"
+        ],
+        [
+          "82",
+          "Included in the synthesis"
+        ]
+      ],
+      "note": "Figure 1 · Eligibility review"
+    },
+    "sourcePdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8207228.1/PMC8207228.1.pdf",
+    "license": "by-nc-nd"
   },
   {
     "scholar": "fPk4N6BV_jEC",
@@ -831,7 +1824,22 @@
     "keywords": [
       "Humanitarian research",
       "Inequality"
-    ]
+    ],
+    "visual": {
+      "kind": "comparison",
+      "title": "Who shapes research?",
+      "rows": [
+        [
+          "Collaboration",
+          "Who sets the questions?"
+        ],
+        [
+          "Recognition",
+          "Who receives credit?"
+        ]
+      ],
+      "note": "Humanitarian and conflict contexts"
+    }
   },
   {
     "scholar": "D_sINldO8mEC",
@@ -845,7 +1853,31 @@
     "keywords": [
       "Statistical modeling",
       "Prediction"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2012.04570",
+    "canFetch": true,
+    "edition": "Preprint",
+    "selection": "causal",
+    "position": 2,
+    "visual": {
+      "kind": "table",
+      "title": "Three modelling cultures",
+      "rows": [
+        [
+          "Data models",
+          "Inference"
+        ],
+        [
+          "Algorithms",
+          "Prediction"
+        ],
+        [
+          "Hybrid models",
+          "Both goals"
+        ]
+      ],
+      "note": "A conceptual comparison"
+    }
   },
   {
     "scholar": "1qzjygNMrQYC",
@@ -859,7 +1891,21 @@
     "keywords": [
       "Computer vision",
       "Treatment heterogeneity"
-    ]
+    ],
+    "pdf": "https://proceedings.mlr.press/v213/jerzak23a/jerzak23a.pdf",
+    "canFetch": true,
+    "selection": "causal",
+    "position": 3,
+    "visual": {
+      "kind": "flow",
+      "title": "Northern Uganda trial",
+      "rows": [
+        "Satellite images",
+        "Clusters of similar effects",
+        "Where effects differ"
+      ],
+      "note": "Anti-poverty intervention"
+    }
   },
   {
     "scholar": "XiSMed-E-HIC",
@@ -873,7 +1919,23 @@
     "keywords": [
       "Counterfactuals",
       "Normalizing flows"
-    ]
+    ],
+    "pdf": "https://ojs.aaai.org/index.php/AAAI/article/download/21437/21186",
+    "visual": {
+      "kind": "comparison",
+      "title": "From groups to people",
+      "rows": [
+        [
+          "Average effect",
+          "Across a population"
+        ],
+        [
+          "Conditional effect",
+          "Within a group"
+        ]
+      ],
+      "note": "Policy effects at different levels"
+    }
   },
   {
     "scholar": "VOx2b1Wkg3QC",
@@ -888,7 +1950,19 @@
     "keywords": [
       "Satellite imagery",
       "Causal inference"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2301.12985",
+    "canFetch": true,
+    "visual": {
+      "kind": "flow",
+      "title": "Connecting two sources",
+      "rows": [
+        "Earth observation",
+        "Local context",
+        "Causal analysis"
+      ],
+      "note": "Where images enter a study"
+    }
   },
   {
     "scholar": "UxriW0iASnsC",
@@ -902,7 +1976,23 @@
     "keywords": [
       "Prediction",
       "Statistical inference"
-    ]
+    ],
+    "pdf": "https://research.chalmers.se/publication/537285/file/537285_Fulltext.pdf",
+    "visual": {
+      "kind": "comparison",
+      "title": "Two modelling goals",
+      "rows": [
+        [
+          "Prediction",
+          "What will happen?"
+        ],
+        [
+          "Inference",
+          "What can we learn?"
+        ]
+      ],
+      "note": "Combining statistical approaches"
+    }
   },
   {
     "scholar": "XiVPGOgt02cC",
@@ -922,7 +2012,12 @@
       "file": "dag-blau-duncan.png",
       "alt": "The causal graph for the Blau and Duncan model of status attainment",
       "credit": "Balgi et al. (2025)"
-    }
+    },
+    "pdf": "https://arxiv.org/pdf/2401.06864",
+    "canFetch": true,
+    "edition": "Preprint",
+    "selection": "causal",
+    "position": 1
   },
   {
     "scholar": "Tiz5es2fbqcC",
@@ -938,7 +2033,28 @@
       "IMF",
       "Counterfactuals",
       "Normalizing flows"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2202.09391",
+    "canFetch": true,
+    "visual": {
+      "kind": "table",
+      "title": "IMF counterfactuals",
+      "rows": [
+        [
+          "Children",
+          "1,941,734"
+        ],
+        [
+          "Families",
+          "567,344"
+        ],
+        [
+          "Countries",
+          "67"
+        ]
+      ],
+      "note": "Children under age 18"
+    }
   },
   {
     "scholar": "b0M2c_1WBrUC",
@@ -952,7 +2068,27 @@
     "keywords": [
       "Age-period-cohort",
       "Identification"
-    ]
+    ],
+    "pdf": "https://cwinship.scholars.harvard.edu/sites/g/files/omnuum1506/files/cwinship/files/fosse-winship-daoud-ed.bell_2020.pdf",
+    "visual": {
+      "kind": "table",
+      "title": "One observation, three clocks",
+      "rows": [
+        [
+          "Birth cohort",
+          "1980"
+        ],
+        [
+          "Observation year",
+          "2010"
+        ],
+        [
+          "Age at birthday",
+          "30 years"
+        ]
+      ],
+      "note": "Illustrative example · Period − cohort = age"
+    }
   },
   {
     "scholar": "4fKUyHm3Qg0C",
@@ -967,7 +2103,24 @@
     "keywords": [
       "Image confounding",
       "Africa"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2206.06410",
+    "canFetch": true,
+    "visual": {
+      "kind": "comparison",
+      "title": "Confounding in images",
+      "rows": [
+        [
+          "Assignment",
+          "Where is aid directed?"
+        ],
+        [
+          "Outcome",
+          "Where does poverty change?"
+        ]
+      ],
+      "note": "Local context can shape both."
+    }
   },
   {
     "scholar": "PR6Y55bgFSsC",
@@ -982,7 +2135,24 @@
     "keywords": [
       "Computer vision",
       "Randomized trials"
-    ]
+    ],
+    "pdf": "https://raw.githubusercontent.com/mlresearch/v275/main/assets/zhu25a/zhu25a.pdf",
+    "canFetch": true,
+    "visual": {
+      "kind": "comparison",
+      "title": "Two anti-poverty trials",
+      "rows": [
+        [
+          "Peru",
+          "Landsat imagery"
+        ],
+        [
+          "Uganda",
+          "Landsat imagery"
+        ]
+      ],
+      "note": "Comparing multiple spatial scales"
+    }
   },
   {
     "scholar": "hkOj_22Ku90C",
@@ -996,7 +2166,20 @@
     "keywords": [
       "Sensitivity analysis",
       "Normalizing flows"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2508.08752",
+    "canFetch": true,
+    "edition": "Preprint",
+    "visual": {
+      "kind": "flow",
+      "title": "Sensitivity analysis",
+      "rows": [
+        "Hidden confounding",
+        "Vary the dependence",
+        "Compare causal estimates"
+      ],
+      "note": "Copula-based models"
+    }
   },
   {
     "scholar": "J-pR_7NvFogC",
@@ -1011,7 +2194,28 @@
     "keywords": [
       "R package",
       "Image analysis"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2310.00233",
+    "canFetch": true,
+    "visual": {
+      "kind": "table",
+      "title": "CausalImages in R",
+      "rows": [
+        [
+          "Earth",
+          "Remote sensing"
+        ],
+        [
+          "Medicine",
+          "Biomedical images"
+        ],
+        [
+          "Society",
+          "Social science images"
+        ]
+      ],
+      "note": "Three image sources"
+    }
   },
   {
     "scholar": "dQ2og3OwTAUC",
@@ -1026,7 +2230,23 @@
     "keywords": [
       "One Map Many Trials",
       "Satellite imagery"
-    ]
+    ],
+    "pdf": "https://ojs.aaai.org/index.php/AAAI/article/download/41258/45219",
+    "visual": {
+      "kind": "comparison",
+      "title": "Prediction shrinkage",
+      "rows": [
+        [
+          "True effect",
+          "5%"
+        ],
+        [
+          "Apparent effect",
+          "2–3%"
+        ]
+      ],
+      "note": "Illustrative example from the paper"
+    }
   },
   {
     "scholar": "PELIpwtuRlgC",
@@ -1040,7 +2260,19 @@
     "keywords": [
       "Structural causal models",
       "Normalizing flows"
-    ]
+    ],
+    "pdf": "https://raw.githubusercontent.com/mlresearch/v246/main/assets/balgi24b/balgi24b.pdf",
+    "canFetch": true,
+    "visual": {
+      "kind": "flow",
+      "title": "A causal model",
+      "rows": [
+        "Causal graph",
+        "Normalizing flows",
+        "Counterfactuals"
+      ],
+      "note": "Preserving counterfactual equivalence"
+    }
   },
   {
     "scholar": "Y5dfb0dijaUC",
@@ -1055,7 +2287,28 @@
     "keywords": [
       "Randomized trials",
       "Satellite imagery"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2407.11674",
+    "canFetch": true,
+    "visual": {
+      "kind": "table",
+      "title": "Images over time",
+      "rows": [
+        [
+          "Design",
+          "Randomized trials"
+        ],
+        [
+          "Input",
+          "Image sequences"
+        ],
+        [
+          "Target",
+          "Variation in effects"
+        ]
+      ],
+      "note": "Tracking neighbourhood change"
+    }
   },
   {
     "scholar": "JQOojiI6XY0C",
@@ -1069,7 +2322,19 @@
     "keywords": [
       "Instrumental variables",
       "Counterfactuals"
-    ]
+    ],
+    "pdf": "https://raw.githubusercontent.com/mlresearch/v323/main/assets/braun26a/braun26a.pdf",
+    "canFetch": true,
+    "visual": {
+      "kind": "flow",
+      "title": "Instrumental variables",
+      "rows": [
+        "Instrument",
+        "Treatment",
+        "Outcome"
+      ],
+      "note": "Illustrative pathway with a valid instrument"
+    }
   },
   {
     "scholar": "2KloaMYe4IUC",
@@ -1083,7 +2348,28 @@
     "keywords": [
       "Unobserved confounding",
       "Sensitivity analysis"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2311.13410",
+    "canFetch": true,
+    "visual": {
+      "kind": "table",
+      "title": "How sensitive is the result?",
+      "rows": [
+        [
+          "Case",
+          "Blau and Duncan"
+        ],
+        [
+          "Concern",
+          "Hidden confounding"
+        ],
+        [
+          "Workflow",
+          "Five steps"
+        ]
+      ],
+      "note": "An example from status attainment"
+    }
   },
   {
     "scholar": "ipzZ9siozwsC",
@@ -1097,7 +2383,24 @@
     "keywords": [
       "Identification",
       "Counterfactuals"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2611.22948",
+    "canFetch": true,
+    "visual": {
+      "kind": "comparison",
+      "title": "Identifying counterfactuals",
+      "rows": [
+        [
+          "Observed",
+          "Same distribution"
+        ],
+        [
+          "Counterfactual",
+          "Different predictions?"
+        ]
+      ],
+      "note": "Can covariate variation distinguish models?"
+    }
   },
   {
     "scholar": "z_wVstp3MssC",
@@ -1111,7 +2414,24 @@
     "keywords": [
       "Fairness",
       "Hidden confounding"
-    ]
+    ],
+    "pdf": "https://raw.githubusercontent.com/mlresearch/v343/main/assets/braun26a/braun26a.pdf",
+    "canFetch": true,
+    "visual": {
+      "kind": "comparison",
+      "title": "A fairness question",
+      "rows": [
+        [
+          "Observed",
+          "Actual decision"
+        ],
+        [
+          "Counterfactual",
+          "Would it change?"
+        ]
+      ],
+      "note": "Allowing for hidden common causes"
+    }
   },
   {
     "scholar": "_Re3VWB3Y0AC",
@@ -1125,7 +2445,24 @@
     "keywords": [
       "Inequality",
       "Interaction effects"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2601.04223",
+    "canFetch": true,
+    "visual": {
+      "kind": "comparison",
+      "title": "Finding effect differences",
+      "rows": [
+        [
+          "Deduction",
+          "Test chosen interactions"
+        ],
+        [
+          "Induction",
+          "Learn patterns from data"
+        ]
+      ],
+      "note": "Two routes to heterogeneity"
+    }
   },
   {
     "scholar": "W5xh706n7nkC",
@@ -1140,7 +2477,19 @@
     "keywords": [
       "Randomized trials",
       "Satellite imagery"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2510.00128",
+    "canFetch": true,
+    "visual": {
+      "kind": "flow",
+      "title": "Auditing a field trial",
+      "rows": [
+        "Pre-treatment images",
+        "Compare assigned groups",
+        "Check for imbalance"
+      ],
+      "note": "A design-based test"
+    }
   },
   {
     "scholar": "Fu2w8maKXqMC",
@@ -1154,7 +2503,25 @@
     "keywords": [
       "Treatment heterogeneity",
       "Multilevel models"
-    ]
+    ],
+    "pdf": "https://openreview.net/pdf/b1d35e096571c5a254c45c8e75f28a89926589bd.pdf",
+    "edition": "Workshop version",
+    "visual": {
+      "kind": "comparison",
+      "title": "Two spatial scales",
+      "rows": [
+        [
+          "Local",
+          "Immediate surroundings"
+        ],
+        [
+          "Wider",
+          "Neighbourhood context"
+        ]
+      ],
+      "note": "Encoding variation in treatment effects"
+    },
+    "requestBackup": true
   },
   {
     "scholar": "fQNAKQ3IYiAC",
@@ -1169,7 +2536,27 @@
     "keywords": [
       "Treatment leakage",
       "NLP"
-    ]
+    ],
+    "pdf": "/assets/papers/2022-treatment-leakage.pdf",
+    "selection": "causal",
+    "position": 4,
+    "visual": {
+      "kind": "comparison",
+      "title": "What does the text reveal?",
+      "rows": [
+        [
+          "Intended signal",
+          "Confounders"
+        ],
+        [
+          "Leakage",
+          "Treatment assignment"
+        ]
+      ],
+      "note": "Adjusting for both can introduce bias."
+    },
+    "sourcePdf": "https://research.chalmers.se/publication/547180/file/547180_Fulltext.pdf",
+    "license": "by"
   },
   {
     "scholar": "VL0QpB8kHFEC",
@@ -1184,7 +2571,29 @@
     "keywords": [
       "LLMs",
       "Debiasing"
-    ]
+    ],
+    "pdf": "/assets/papers/2025-debiasing-llm-estimates.pdf",
+    "visual": {
+      "kind": "table",
+      "title": "Correcting LLM labels",
+      "rows": [
+        [
+          "Reference",
+          "Expert labels"
+        ],
+        [
+          "Method 1",
+          "Design-based learning"
+        ],
+        [
+          "Method 2",
+          "Prediction-powered inference"
+        ]
+      ],
+      "note": "Comparing parameter estimates"
+    },
+    "sourcePdf": "https://aclanthology.org/2025.emnlp-main.1000.pdf",
+    "license": "by"
   },
   {
     "scholar": "zA6iFVUQeVQC",
@@ -1200,7 +2609,20 @@
       "IMF",
       "NLP",
       "Loan conditions"
-    ]
+    ],
+    "pdf": "/assets/papers/2019-imf-policy-conditions.pdf",
+    "visual": {
+      "kind": "flow",
+      "title": "Reading IMF agreements",
+      "rows": [
+        "Loan documents",
+        "Sentence classification",
+        "Types of conditions"
+      ],
+      "note": "Extracting policy requirements"
+    },
+    "sourcePdf": "https://aclanthology.org/W19-6134.pdf",
+    "license": "by"
   },
   {
     "scholar": "eMMeJKvmdy0C",
@@ -1214,7 +2636,25 @@
     "keywords": [
       "LLMs",
       "Text analysis"
-    ]
+    ],
+    "pdf": "/assets/papers/2024-disentangling-text.pdf",
+    "visual": {
+      "kind": "comparison",
+      "title": "Text distillation",
+      "rows": [
+        [
+          "Remove",
+          "Sentiment clues"
+        ],
+        [
+          "Preserve",
+          "Other relevant information"
+        ]
+      ],
+      "note": "A test for humans and language models"
+    },
+    "sourcePdf": "https://research.chalmers.se/publication/545721/file/545721_Fulltext.pdf",
+    "license": "by"
   },
   {
     "scholar": "ZfRJV9d4-WMC",
@@ -1229,7 +2669,19 @@
     "keywords": [
       "Treatment leakage",
       "Sensitivity analysis"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2601.02400",
+    "canFetch": true,
+    "visual": {
+      "kind": "flow",
+      "title": "Treatment leakage",
+      "rows": [
+        "Detect assignment signals",
+        "Distil the text",
+        "Check sensitivity"
+      ],
+      "note": "Text-based causal inference"
+    }
   },
   {
     "scholar": "epqYDVWIO7EC",
@@ -1245,7 +2697,28 @@
       "LLMs",
       "AI agents",
       "Africa"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2612.08248",
+    "canFetch": true,
+    "visual": {
+      "kind": "table",
+      "title": "Mapping living conditions",
+      "rows": [
+        [
+          "Wealth clusters",
+          "68,603"
+        ],
+        [
+          "Malaria cells",
+          "44,137"
+        ],
+        [
+          "Settlements¹",
+          "791,535"
+        ]
+      ],
+      "note": "¹ Settlement forecasts in Africa"
+    }
   },
   {
     "scholar": "zLWjf1WUPmwC",
@@ -1259,7 +2732,19 @@
     "keywords": [
       "LLMs",
       "Reasoning"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2611.31595",
+    "canFetch": true,
+    "visual": {
+      "kind": "flow",
+      "title": "LUCID",
+      "rows": [
+        "Grade reasoning steps",
+        "Check against expert ratings",
+        "Calibrate the evaluator"
+      ],
+      "note": "Correcting systematic grading errors"
+    }
   },
   {
     "scholar": "EkHepimYqZsC",
@@ -1274,6 +2759,27 @@
     "keywords": [
       "AI agents",
       "Counterfactuals"
-    ]
+    ],
+    "pdf": "https://arxiv.org/pdf/2611.23621",
+    "canFetch": true,
+    "visual": {
+      "kind": "table",
+      "title": "Testing agent verifiers",
+      "rows": [
+        [
+          "Datasets",
+          "11"
+        ],
+        [
+          "Contrasts",
+          "47"
+        ],
+        [
+          "Anchor study",
+          "Uganda"
+        ]
+      ],
+      "note": "Treatment–outcome comparisons"
+    }
   }
 ]

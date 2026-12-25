@@ -9,6 +9,9 @@
       <select aria-label="Filter by publication status" class="lib-status">
         <option value="">All types</option><option value="published">Published</option><option value="working">Working papers</option>
       </select>
+      <select aria-label="Filter by PDF access" class="lib-pdf">
+        <option value="">All access</option><option value="1">PDF available</option><option value="0">By request</option>
+      </select>
       <select aria-label="Sort papers" class="lib-sort">
         <option value="featured">Featured first</option><option value="recent">Newest first</option><option value="oldest">Oldest first</option>
       </select>
@@ -20,23 +23,7 @@
   <div class="library-results">
     {% assign sorted_papers = site.data.research | sort: 'year' | reverse %}
     {% for paper in sorted_papers %}
-      <article id="paper-{{ paper.scholar }}" class="paper-row">
-        {% if paper.figure %}
-        <figure>
-          <a href="{{ '/assets/images/research/' | append: paper.figure.file | relative_url }}" target="_blank" rel="noopener" title="Open full-size figure">
-            <img src="{{ '/assets/images/research/' | append: paper.figure.file | relative_url }}" loading="lazy" alt="{{ paper.figure.alt | escape }}">
-          </a>
-          <figcaption>{{ paper.figure.credit | escape }}{% if paper.figure.source %} · <a href="{{ paper.figure.source | escape }}">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% endif %}</figcaption>
-        </figure>
-        {% endif %}
-        <div class="paper-info">
-          <div class="paper-year">{{ paper.year }} · {% if paper.status == 'working' %}Working paper{% else %}Published{% endif %}</div>
-          <h2><a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></h2>
-          <p class="paper-authors">{{ paper.authors | escape }}</p>
-          <p class="paper-journal">{{ paper.venue | escape }}{% if paper.globe %} · <a href="{{ '/visualizations/' | relative_url }}">Explore the globe →</a>{% endif %}</p>
-          <div class="paper-tags" aria-label="Keywords">{% for term in paper.keywords %}<a href="?q={{ term | url_encode }}">{{ term | escape }}</a>{% endfor %}</div>
-        </div>
-      </article>
+      {% include paper-row.html %}
     {% endfor %}
   </div>
   <p class="lib-empty" hidden>No matches. Try a shorter search or clear the filters.</p>

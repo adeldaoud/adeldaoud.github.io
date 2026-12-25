@@ -1,0 +1,19 @@
+{% if paper.pdf %}
+<a class="paper-download" href="{{ paper.pdf | escape }}" target="_blank" rel="noopener" download{% if paper.canFetch %} data-save="Daoud-{{ paper.year }}-{{ paper.title | slugify | truncate: 64, '' }}.pdf"{% endif %} title="Download from the source. Some repositories open the PDF in a new tab.">
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10M6 8l4 4 4-4M3 13v4h14v-4"/></svg>
+  <span>Download PDF</span>
+</a>
+{% if paper.edition %}<span class="paper-edition">{{ paper.edition | escape }}</span>{% endif %}
+{% if paper.license %}<a class="paper-licence" href="https://creativecommons.org/licenses/{{ paper.license }}/4.0/" target="_blank" rel="noopener">CC {{ paper.license | upcase }} 4.0</a>{% endif %}
+{% endif %}
+{% if paper.requestBackup or paper.pdf == nil %}
+{% capture subject %}Paper request – {{ paper.title }}{% endcapture %}
+{% capture message %}Dear Adel,
+
+Could you please share a copy of your paper “{{ paper.title }}” ({{ paper.year }}) for my research?
+
+{{ paper.url }}
+
+Thank you.{% endcapture %}
+<a class="{% if paper.requestBackup %}paper-backup{% else %}paper-request{% endif %}" href="mailto:adel.daoud@liu.se?subject={{ subject | url_encode | replace: '+', '%20' }}&amp;body={{ message | url_encode | replace: '+', '%20' }}" title="Request a copy by email from Adel Daoud">{% if paper.requestBackup %}Request by email{% else %}Request PDF{% endif %}</a>
+{% endif %}

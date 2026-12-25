@@ -1478,3 +1478,8 @@ html, body {
   .header-actions .btn { padding-inline:2px; }
 }
 #globe-container { height:100dvh; }
+
+/* Match the site's headings while preserving the map's data encodings. */
+.main-title, .card-title, #globe-notes h2, #globe-notes h3 { font-family: "Cabin Condensed", "Arial Narrow", sans-serif; font-weight:700; }
+.lab-eyebrow a, .lab-eyebrow button, #globe-notes a, .no-globe a { color:#efba95; }
+#globe-notes p { font-family:Georgia,serif; font-size:16px; }

@@ -1,11 +1,12 @@
-// Raft Theme Color Variables
-$raft-bg: #EBE8E6;
-$raft-fg: #1D1F25;
-$raft-accent: #C26148;
+// AI and Global Development Lab graphic profile, pp. 6–10.
+// Darken the lab olive for text links on white.
+$raft-bg: #FFFFFF;
+$raft-fg: #171914;
+$raft-accent: #48563D;
 
 // Typography
-$font-primary: 'Readex Pro', sans-serif;
-$font-serif: 'Source Serif Pro', Georgia, serif;
+$font-primary: 'Cabin Condensed', 'Arial Narrow', Arial, sans-serif;
+$font-serif: Georgia, 'Times New Roman', serif;
 $base-font-size: 18px;
 $line-height: 1.7;
 

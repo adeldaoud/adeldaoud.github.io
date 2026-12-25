@@ -1,0 +1,41 @@
+<section class="atlas" id="research" aria-labelledby="atlas-heading" data-articles="{{ '/research/articles/' | relative_url }}" data-images="{{ '/assets/images/research/' | relative_url }}">
+  <div class="atlas-head">
+    <div>
+      {% if include.home %}<h2 id="atlas-heading">Research</h2>{% else %}<h1 id="atlas-heading">Research</h1>{% endif %}
+      <p class="atlas-summary"></p>
+    </div>
+    <div class="atlas-switch" role="group" aria-label="Research view" hidden>
+      <button type="button" data-view="map" aria-pressed="true" aria-controls="atlas-chart">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6l10 3-7 6z"/><circle cx="5" cy="6" r="3"/><circle cx="15" cy="9" r="2.5"/><circle cx="8" cy="15" r="2"/></svg>Map
+      </button>
+      <button type="button" data-view="timeline" aria-pressed="false" aria-controls="atlas-chart">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 16h16M4 13V9m6 4V3m6 10V6"/></svg>Timeline
+      </button>
+    </div>
+  </div>
+  <div class="atlas-stage" hidden>
+    <div class="atlas-chart" id="atlas-chart" role="group" aria-label="Research by theme" aria-describedby="atlas-guide"></div>
+    <div class="atlas-key">
+      <span class="atlas-key-item"><i></i>Published</span>
+      <span class="atlas-key-item"><i class="hollow"></i>Working paper</span>
+      <span class="atlas-key-item atlas-bridge"><i></i>Shared works</span>
+      <a href="https://scholar.google.com/citations?user=iCDKhFsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <p id="atlas-guide" hidden><span class="atlas-help">Select a dot for details, a theme for its works or a line for works they share.</span> <span class="atlas-keys">Use arrow keys to move between dots.</span></p>
+  <noscript><p>Explore the <a href="{{ '/research/articles/' | relative_url }}">illustrated selection</a> or see <a href="https://scholar.google.com/citations?user=iCDKhFsAAAAJ&amp;hl=en">all works on Google Scholar</a>.</p></noscript>
+  <div class="atlas-related">
+    <a href="{{ '/research/articles/' | relative_url }}">Selected work with figures <span aria-hidden="true">→</span></a>
+    <a href="{{ '/research/books/' | relative_url }}">Books <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="atlas-tip" role="tooltip" hidden></div>
+  <dialog class="atlas-dialog" aria-labelledby="atlas-title">
+    <div class="atlas-bar">
+      <button type="button" class="atlas-back" hidden>← Back</button>
+      <button type="button" class="atlas-close" aria-label="Close" autofocus>×</button>
+    </div>
+    <div class="atlas-body"></div>
+  </dialog>
+  <script type="application/json" id="atlas-works">{{ site.data.research | jsonify }}</script>
+  <script defer src="{{ '/assets/js/research.js' | relative_url }}"></script>
+</section>

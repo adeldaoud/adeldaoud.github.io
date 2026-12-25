@@ -14,5 +14,9 @@
 <!-- Main Stylesheet -->
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
+{% if page.research_map or page.permalink == '/research/articles/' %}
+<link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+{% endif %}
+
 <!-- Favicon -->
 <link rel="icon" type="image/x-icon" href="{{ '/assets/images/favicon.ico' | relative_url }}">

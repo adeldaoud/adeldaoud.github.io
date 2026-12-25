@@ -10,7 +10,7 @@ permalink: /research/articles/
 My research sits at the intersection of causal inference, machine learning, and global development. Rather than list everything, this page highlights selected work grouped by theme, each with a visualization that captures the core idea. For the complete and always-current list of publications, see my <a href="https://scholar.google.se/citations?user=iCDKhFsAAAAJ&amp;hl=sv" target="_blank" rel="noopener">Google Scholar profile</a>.
 </p>
 
-<section class="work-theme">
+<section class="work-theme" id="imf">
   <figure>
     <img src="{{ '/assets/images/research/imf-child-poverty-map.png' | relative_url }}" alt="World map shading the low- and middle-income countries by level of child poverty">
     <figcaption>Where child poverty concentrates: the low- and middle-income countries most exposed to IMF programs. <span class="fig-src">Figure from Daoud &amp; Johansson, &ldquo;Estimating Treatment Heterogeneity of IMF Programs on Child Poverty,&rdquo; 2019.</span></figcaption>
@@ -25,10 +25,10 @@ My research sits at the intersection of causal inference, machine learning, and 
   </ul>
 </section>
 
-<section class="work-theme">
+<section class="work-theme" id="earth">
   <figure>
     <img src="{{ '/assets/images/research/eo-satellite-composite.jpg' | relative_url }}" alt="Satellite composite imagery of study regions in India, with a small locator map">
-    <figcaption>Satellite composite imagery of study regions in India. Deep learning models read images like these to estimate living standards where survey data are missing. <span class="fig-src">Figure from Daoud et al., <em>Social Indicators Research</em>, 2023.</span></figcaption>
+    <figcaption>Satellite composite imagery of study regions in India. Deep learning models read images like these to estimate living standards where survey data are missing. <span class="fig-src"><a href="https://doi.org/10.1007/s11205-023-03112-x">Daoud et al. (2023), Fig. 2</a>, reproduced under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span></figcaption>
   </figure>
   <h2>Seeing poverty from space</h2>
   <p class="theme-blurb">Surveys and censuses are expensive and quickly go out of date. With co-authors I train deep learning models to read satellite imagery and estimate living standards at fine spatial resolution, building proxies that extend social measurement to places and times where survey data are missing.</p>
@@ -39,7 +39,7 @@ My research sits at the intersection of causal inference, machine learning, and 
   </ul>
 </section>
 
-<section class="work-theme">
+<section class="work-theme" id="causal">
   <figure>
     <img src="{{ '/assets/images/research/dag-blau-duncan.png' | relative_url }}" alt="Directed acyclic graph of a status-attainment model with nodes V, X, U, W, Y and their error terms">
     <figcaption>A directed acyclic graph encoding the causal assumptions of a model, here a reanalysis of Blau and Duncan&rsquo;s classic status-attainment model. These methods learn such structures directly with deep models. <span class="fig-src">Figure from Balgi, Daoud et al., &ldquo;Deep Learning with DAGs,&rdquo; 2025.</span></figcaption>
@@ -54,7 +54,7 @@ My research sits at the intersection of causal inference, machine learning, and 
   </ul>
 </section>
 
-<section class="work-theme">
+<section class="work-theme" id="health">
   <figure>
     <img src="{{ '/assets/images/research/imf-effect-histogram.png' | relative_url }}" alt="Histogram of the estimated IMF effect on each individual child, spread around a dashed average line">
     <figcaption>The estimated effect of IMF programs on each child&rsquo;s poverty risk. The dashed line marks the average, while the spread shows how much the effect varies from child to child. <span class="fig-src">Figure from Daoud &amp; Johansson, 2019.</span></figcaption>
@@ -68,7 +68,7 @@ My research sits at the intersection of causal inference, machine learning, and 
   </ul>
 </section>
 
-<section class="work-theme">
+<section class="work-theme" id="scarcity">
   <h2>Scarcity, abundance, and sufficiency</h2>
   <p class="theme-blurb">Before the empirical work, a conceptual question motivated me. What do we actually mean by scarcity? These papers reconstruct the idea across economics and sociology, and connect it to abundance and sufficiency as alternative ways of relating human wants to available resources.</p>
   <ul class="featured-papers">

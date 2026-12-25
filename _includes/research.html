@@ -5,6 +5,7 @@
       <p class="atlas-summary"></p>
     </div>
     <div class="atlas-switch" role="group" aria-label="Research view" hidden>
+      {% unless include.home %}<button type="button" data-view="papers" aria-pressed="false" aria-controls="papers"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg>Papers</button>{% endunless %}
       <button type="button" data-view="map" aria-pressed="true" aria-controls="atlas-chart">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6l10 3-7 6z"/><circle cx="5" cy="6" r="3"/><circle cx="15" cy="9" r="2.5"/><circle cx="8" cy="15" r="2"/></svg>Map
       </button>
@@ -13,18 +14,20 @@
       </button>
     </div>
   </div>
+  {% unless include.home %}{% include publication-list.html %}{% endunless %}
   <div class="atlas-stage" hidden>
     <div class="atlas-chart" id="atlas-chart" role="group" aria-label="Research by theme" aria-describedby="atlas-guide"></div>
     <div class="atlas-key">
       <span class="atlas-key-item"><i></i>Published</span>
       <span class="atlas-key-item"><i class="hollow"></i>Working paper</span>
-      <span class="atlas-key-item atlas-bridge"><i></i>Shared works</span>
+      <span class="atlas-key-item atlas-bridge"><i></i>Thicker lines mean more papers in common</span>
       <a href="https://scholar.google.com/citations?user=iCDKhFsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <p id="atlas-guide" hidden><span class="atlas-help">Select a dot for details, a theme for its works or a line for works they share.</span> <span class="atlas-keys">Use arrow keys to move between dots.</span></p>
+  <p id="atlas-guide" hidden><span class="atlas-help">Select a dot for details, a theme for its papers, or a line for papers on both topics.</span> <span class="atlas-keys">Use arrow keys to move between dots.</span></p>
   <noscript><p>Explore the <a href="{{ '/research/articles/' | relative_url }}">illustrated selection</a> or see <a href="https://scholar.google.com/citations?user=iCDKhFsAAAAJ&amp;hl=en">all works on Google Scholar</a>.</p></noscript>
   <div class="atlas-related">
+    {% if include.home %}<a href="{{ '/research/' | relative_url }}">Search all {{ site.data.research | size }} works <span aria-hidden="true">→</span></a>{% endif %}
     <a href="{{ '/research/articles/' | relative_url }}">Selected work with figures <span aria-hidden="true">→</span></a>
     <a href="{{ '/research/books/' | relative_url }}">Books <span aria-hidden="true">→</span></a>
   </div>

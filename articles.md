@@ -6,6 +6,8 @@ permalink: /research/articles/
 
 # Selected Work
 
+[Search papers by keyword, author or year →]({{ '/research/' | relative_url }})
+
 <p class="work-intro">
 My research sits at the intersection of causal inference, machine learning, and global development. Rather than list everything, this page highlights selected work grouped by theme, each with a visualization that captures the core idea. For the complete and always-current list of publications, see my <a href="https://scholar.google.se/citations?user=iCDKhFsAAAAJ&amp;hl=sv" target="_blank" rel="noopener">Google Scholar profile</a>.
 </p>

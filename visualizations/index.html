@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualizations | Hazards Meet Hardship · Adel Daoud</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230c2537' stroke='%2338bdf8' stroke-width='6'/%3E%3Ccircle cx='55' cy='46' r='18' fill='%23ffbe2e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="globe.css" />
+</head>
+<body>
+  <!-- 3D WebGL Globe Container -->
+  <div id="globe-container" aria-label="Interactive 3D globe showing African household wealth, active fires, and earthquakes">
+    <canvas id="globe-canvas"></canvas>
+  </div>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="brand-block">
+      <div class="lab-eyebrow"><a href="/">← Adel Daoud</a><span class="site-viz-name"> · Visualizations · AI and Global Development Lab</span> · <button type="button" id="open-notes">Sources &amp; help</button></div>
+      <div class="title-row">
+        <h1 class="main-title">Hazards Meet Hardship</h1>
+        <span class="subtitle-tag">Wealth 1990–2019 · Hazard snapshot 2 Nov 2026</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-fly-africa" class="btn btn-primary" title="Fly camera to frame Africa">
+        <span>🌍</span> <span class="btn-lbl-full">Fly to Africa</span><span class="btn-lbl-short">Africa</span>
+      </button>
+      <button id="btn-replay-quakes" class="btn btn-quake-replay" title="Replay the selected week’s earthquakes in chronological order over 30 seconds">
+        <span id="replay-icon">▶</span> <span id="replay-btn-text">Replay (<span class="num">30</span>s)</span>
+      </button>
+      <button id="btn-refresh-quakes" class="btn" title="Fetch live USGS 7-day M2.5+ earthquakes (falls back silently to bundled 2026-11-02 snapshot). Note: NASA FIRMS fires stay a 24h snapshot because the FIRMS server does not allow browser CORS requests.">
+        <span id="quake-status-dot" class="status-dot"></span>
+        <span id="refresh-quakes-text">Refresh quakes</span>
+      </button>
+      <button id="btn-autorotate" class="btn btn-active" title="Toggle gentle globe auto-rotation (stops automatically when you drag or zoom)">
+        <span>↻</span> <span class="btn-lbl-full">Auto-Rotate</span><span class="btn-lbl-short">Rotate</span>
+      </button>
+      <button id="btn-screenshot" class="btn btn-hide-mobile" title="Save a PNG snapshot of the current globe view">
+        <span>📷</span> Screenshot
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Compact Controls & Legend Strip (visible on <=960px viewports) -->
+  <div class="mobile-top-strip" aria-label="Compact mobile controls and legend">
+    <div class="m-strip-row">
+      <div class="m-pill-group">
+        <button type="button" class="m-pill active" id="m-mode-iwi">IWI <span class="num">0–100</span></button>
+        <button type="button" class="m-pill" id="m-mode-change">Δ <span class="num">90–92</span></button>
+      </div>
+      <div class="m-pill-group">
+        <button type="button" class="m-pill active" id="m-res-r3">H3 R<span class="num">3</span></button>
+        <button type="button" class="m-pill" id="m-res-r4">H3 R<span class="num">4</span></button>
+      </div>
+      <span class="m-legend-tag">Height: <span class="num">100</span>−IWI</span>
+    </div>
+    <div class="m-strip-row m-legend-row">
+      <span class="m-leg-item">
+        <span id="m-wealth-swatch" class="m-grad-swatch gradient-wealth-seq"></span>
+        <span id="m-wealth-lbl">IWI <span class="num">10–60+</span></span>
+      </span>
+      <span class="m-leg-item">
+        <span class="swatch-dot swatch-fire-day"></span>Day
+        <span class="swatch-dot swatch-fire-night"></span>Night
+      </span>
+      <span class="m-leg-item">
+        <span style="color:var(--quake-shallow)">◎&lt;<span class="num">70</span></span>
+        <span style="color:var(--quake-mid)">◎<span class="num">70–300</span></span>
+        <span style="color:var(--quake-deep)">◎&gt;<span class="num">300</span>km</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Left Side Panel: Layer Controls & Scientific Legend -->
+  <aside class="side-panel left-panel" aria-label="Layer controls and legend">
+    <!-- Wealth & Layer Controls -->
+    <section class="panel-card" id="controls-card">
+      <div class="card-header">
+        <h2 class="card-title">Wealth &amp; Hazard Layers</h2>
+        <span class="card-badge" id="active-mode-badge">IWI <span class="num">0–100</span></span>
+      </div>
+
+      <!-- Wealth Colour Mode: Level vs Change since 1990-1992 -->
+      <div class="seg-group" role="group" aria-label="Wealth colour mode">
+        <button id="mode-iwi" class="seg-btn active" type="button" title="Colour hexagons by International Wealth Index (0–100) on a one-hue sequential scale">
+          IWI Level (<span class="num">0–100</span>)
+        </button>
+        <button id="mode-change" class="seg-btn" type="button" title="Colour hexagons by IWI change since 1990–1992 on a diverging two-hue scale">
+          Change (<span class="num">1990–92</span>)
+        </button>
+      </div>
+
+      <!-- H3 Resolution Selector -->
+      <div class="seg-group" role="group" aria-label="H3 hexagon resolution">
+        <button id="res-r3" class="seg-btn active" type="button" title="H3 Resolution 3 (~12,400 km², 2,023 hexagons across settled Africa)">
+          H3 Res <span class="num">3</span> (<span class="num">2,023</span>)
+        </button>
+        <button id="res-r4" class="seg-btn" type="button" title="H3 Resolution 4 (~1,770 km², 9,813 hexagons across settled Africa)">
+          H3 Res <span class="num">4</span> (<span class="num">9,813</span>)
+        </button>
+      </div>
+
+      <!-- Layer Toggles -->
+      <div class="control-row">
+        <label class="toggle-label" title="Extrude hexagon 3D height by poverty (100 minus IWI) so poorer areas rise higher">
+          <input type="checkbox" id="chk-extrude" checked />
+          <span>Extrude by poverty (<span class="num">100</span> − IWI)</span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="chk-wealth" checked />
+          <span>Wealth hexagons (Africa)</span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <label class="toggle-label" title="NASA FIRMS MODIS C6.1 active fire detections of 1–2 November 2026">
+          <input type="checkbox" id="chk-fires" checked />
+          <span>24h Active fires (<span class="num">14,612</span>)</span>
+        </label>
+        <div class="mini-pills" role="group" aria-label="Filter fires by day or night">
+          <button type="button" class="mini-pill active" data-fire-filter="all">All</button>
+          <button type="button" class="mini-pill" data-fire-filter="D" title="Daytime detections only">Day</button>
+          <button type="button" class="mini-pill" data-fire-filter="N" title="Nighttime detections only">Night</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <label class="toggle-label" title="USGS M2.5+ earthquakes of the past 7 days with animated shockwave rings">
+          <input type="checkbox" id="chk-quakes" checked />
+          <span>7d Earthquake rings (<span class="num" id="quake-count-lbl">344</span>)</span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="chk-borders" checked />
+          <span>Country outlines</span>
+        </label>
+        <label class="toggle-label" title="Show solar day-night terminator at retrieval time (2026-11-02 21:01 UTC)">
+          <input type="checkbox" id="chk-terminator" checked />
+          <span>Terminator</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Legend Card -->
+    <section class="panel-card" id="legend-card" aria-label="Map Legend">
+      <div class="card-header">
+        <h2 class="card-title">Legend &amp; Units</h2>
+        <span class="card-badge">Colour-Blind Safe</span>
+      </div>
+
+      <!-- Wealth Legend -->
+      <div class="legend-section">
+        <div class="legend-head">
+          <span id="legend-wealth-title">Household Wealth (IWI, <span class="num">0–100</span>)</span>
+          <span class="legend-sub" id="legend-wealth-scale-type">Sequential</span>
+        </div>
+        <div id="legend-wealth-bar" class="gradient-bar gradient-wealth-seq"></div>
+        <div class="scale-labels" id="legend-wealth-labels">
+          <span><span class="num">10</span> (Poorest)</span>
+          <span class="num">25</span>
+          <span class="num">40</span>
+          <span><span class="num">60+</span> (Richest)</span>
+        </div>
+        <div class="legend-note" id="legend-wealth-note">
+          <strong>Colour:</strong> Mean IWI (<span class="num">0–100</span>) of ~<span class="num">6.7</span> km settled pixels · <strong>3D Height:</strong> Poverty (<span class="num">100</span> − IWI).
+        </div>
+      </div>
+
+      <!-- Fires Legend -->
+      <div class="legend-section">
+        <div class="legend-head">
+          <span>Active Fires (<span class="num">24</span>h, MODIS)</span>
+          <span class="legend-sub">Size &amp; glow = FRP (MW)</span>
+        </div>
+        <div class="legend-items-row">
+          <span class="legend-chip">
+            <span class="swatch-dot swatch-fire-day"></span>
+            Day (D)
+          </span>
+          <span class="legend-chip">
+            <span class="swatch-dot swatch-fire-night"></span>
+            Night (N)
+          </span>
+          <span class="legend-chip">
+            <span class="num">1</span> → <span class="num">500+</span> MW
+          </span>
+        </div>
+        <div class="snapshot-info-badge" title="The NASA FIRMS server sends no CORS header, so browser pages cannot fetch live updates; fires stay a static 24-hour snapshot from 2026-11-02 21:01 UTC.">
+          <span>ⓘ</span> Fire snapshot · 1–2 November 2026
+        </div>
+      </div>
+
+      <!-- Earthquakes Legend -->
+      <div class="legend-section">
+        <div class="legend-head">
+          <span>Earthquakes ( <span class="num">7</span>d, M<span class="num">2.5+</span>)</span>
+          <span class="legend-sub">Size &amp; speed = Mag</span>
+        </div>
+        <div class="legend-items-row">
+          <span class="legend-chip" style="color: var(--quake-shallow);">
+            <span class="swatch-ring"></span>
+            &lt;<span class="num">70</span> km
+          </span>
+          <span class="legend-chip" style="color: var(--quake-mid);">
+            <span class="swatch-ring"></span>
+            <span class="num">70–300</span> km
+          </span>
+          <span class="legend-chip" style="color: var(--quake-deep);">
+            <span class="swatch-ring"></span>
+            &gt;<span class="num">300</span> km
+          </span>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Right Side Panel: Exposure Panel, Inspector Details, and Most Exposed Search -->
+  <aside class="side-panel right-panel" aria-label="Exposure analysis and feature details">
+    <!-- Mobile Dock Tab Bar (visible on <=960px viewports) -->
+    <div class="mobile-dock-tabs" role="tablist" aria-label="Mobile panel switcher">
+      <button type="button" class="mobile-tab-btn active" data-mobile-tab="globe">Globe</button>
+      <button type="button" class="mobile-tab-btn" data-mobile-tab="exposure">Exposure</button>
+      <button type="button" class="mobile-tab-btn" data-mobile-tab="inspector">Details</button>
+      <button type="button" class="mobile-tab-btn" data-mobile-tab="legend">Legend</button>
+      <button type="button" class="mobile-tab-btn" data-mobile-tab="hotspots">Search</button>
+    </div>
+
+    <!-- Exposure Panel -->
+    <section class="panel-card" id="exposure-card">
+      <div class="card-header">
+        <h2 class="card-title">Hazard Exposure by Quintile</h2>
+        <span class="card-badge" id="exposure-period-badge"><span class="num">2017–19</span> · H3 R<span class="num">3</span></span>
+      </div>
+
+      <div class="exposure-grid">
+        <!-- Poorest Fifth (Q1) -->
+        <div class="quintile-box poorest-box">
+          <div class="q-heading">Poorest Fifth (Q<span class="num">1</span>)</div>
+          <div class="q-cutoff" id="exp-q1-range">Bottom <span class="num">20%</span> · IWI ≤ <span class="num">19.7</span></div>
+          <div class="q-metrics">
+            <div class="q-metric-row">
+              <span class="q-metric-label">🔥 24h Fires</span>
+              <span class="q-metric-val fire-num num" id="exp-q1-fires">1,154</span>
+            </div>
+            <div class="q-share-row" id="exp-q1-share">
+              <span class="num">19.7%</span> of fires in hexagons
+            </div>
+            <div class="q-metric-row">
+              <span class="q-metric-label">◎ 7d Quakes</span>
+              <span class="q-metric-val quake-num num" id="exp-q1-quakes">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Richest Fifth (Q5) -->
+        <div class="quintile-box richest-box">
+          <div class="q-heading">Richest Fifth (Q<span class="num">5</span>)</div>
+          <div class="q-cutoff" id="exp-q5-range">Top <span class="num">20%</span> · IWI ≥ <span class="num">31.7</span></div>
+          <div class="q-metrics">
+            <div class="q-metric-row">
+              <span class="q-metric-label">🔥 24h Fires</span>
+              <span class="q-metric-val fire-num num" id="exp-q5-fires">538</span>
+            </div>
+            <div class="q-share-row" id="exp-q5-share">
+              <span class="num">9.2%</span> of fires in hexagons
+            </div>
+            <div class="q-metric-row">
+              <span class="q-metric-label">◎ 7d Quakes</span>
+              <span class="q-metric-val quake-num num" id="exp-q5-quakes">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Equal-size fifths & 20% even-spread benchmark explanation -->
+      <div class="exposure-benchmark-note" id="exp-equal-fifths-note">
+        The five fifths hold equal numbers of hexagons (<span class="num" id="exp-hex-per-fifth">405</span> per fifth). If fires were spread evenly over hexagons, each fifth would hold about <span class="num">20%</span> of fires in hexagons.
+      </div>
+
+      <!-- All 5 Quintiles Compact Distribution -->
+      <div class="quintile-bars-wrap">
+        <div class="q-bar-header">
+          <span>Share across all 5 fifths (Q<span class="num">1</span> → Q<span class="num">5</span>)</span>
+          <span id="exp-total-african-fires"><span class="num">5,850</span>🔥 · <span class="num">1</span>◎ in hexes</span>
+        </div>
+        <div class="q-bars-row" id="exp-quintile-bars">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Required One-Line Caveats -->
+      <ul class="caveat-list" aria-label="Exposure data caveats">
+        <li><strong>Counts only, not effects:</strong> raw detections inside settled hexagons, not human or economic impact.</li>
+        <li><strong>Different time windows:</strong> wealth is 3-year periods (<span class="num">1990–2019</span>), fires are <span class="num">24</span> hours, earthquakes are <span class="num">7</span> days.</li>
+        <li>One fire can produce several satellite detections.</li>
+      </ul>
+    </section>
+
+    <!-- Details on Hover or Tap -->
+    <section class="panel-card" id="inspector-card">
+      <div class="card-header">
+        <h2 class="card-title">Details on Hover or Tap</h2>
+        <span class="card-badge" id="inspector-status">Featured · Hover/Tap</span>
+      </div>
+      <div class="inspector-body" id="inspector-body">
+        <!-- Populated on hover/tap or initial featured African hazard hexagon -->
+      </div>
+    </section>
+
+    <!-- Most Exposed Poor Hexagons & Search -->
+    <section class="panel-card" id="hotspots-card">
+      <div class="card-header">
+        <h2 class="card-title">Exposed Places &amp; Search</h2>
+        <div class="mini-pills">
+          <button type="button" class="mini-pill active" data-list-mode="poorest">Poorest + Hazards</button>
+          <button type="button" class="mini-pill" data-list-mode="quakes">Quakes</button>
+        </div>
+      </div>
+      <input
+        type="search"
+        id="hotspot-search"
+        class="search-input"
+        placeholder="Filter by country (e.g. Ethiopia, Angola, Congo) or H3 ID…"
+        aria-label="Search hexagons by country or H3 index"
+      />
+      <div class="hotspot-list" id="hotspot-list">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </aside>
+
+  <!-- Zoom Controls -->
+  <div class="globe-zoom-controls" aria-label="Globe zoom controls">
+    <button id="btn-zoom-in" class="btn zoom-btn" title="Zoom in">+</button>
+    <button id="btn-zoom-out" class="btn zoom-btn" title="Zoom out">−</button>
+  </div>
+
+  <!-- Earthquake 30s Replay Status Banner -->
+  <div class="replay-banner" id="replay-banner" aria-live="polite">
+    <span class="replay-title">⏱ Week Replay (<span class="num">30</span>s):</span>
+    <span id="replay-time-lbl" class="num replay-time">2026-10-26 21:18 UTC</span>
+    <div class="replay-progress-wrap">
+      <div class="replay-progress-bar" id="replay-progress-bar"></div>
+    </div>
+    <span id="replay-count-lbl" class="replay-count"><span class="num">0 / 344</span> quakes</span>
+    <button id="btn-stop-replay" class="btn replay-stop-btn">Stop</button>
+  </div>
+
+  <!-- Floating Tooltip -->
+  <div id="floating-tooltip" class="floating-tooltip" role="tooltip"></div>
+
+  <!-- Bottom Timeline & Sources Footer -->
+  <footer class="bottom-bar">
+    <div class="timeline-row">
+      <button id="btn-play-timeline" class="btn btn-primary play-btn" type="button" title="Play or pause the 1990–2019 wealth timeline">
+        <span id="play-timeline-icon">▶</span> <span id="play-timeline-text">Play</span>
+      </button>
+
+      <div class="period-current-badge">
+        <span class="period-lbl" id="timeline-mode-lbl">Selected Period</span>
+        <span class="period-val num" id="current-period-label">2017–2019</span>
+      </div>
+
+      <div class="timeline-steps" id="timeline-steps" role="radiogroup" aria-label="Wealth estimation period (1990-1992 to 2017-2019)">
+        <!-- 10 period buttons generated in JS -->
+      </div>
+
+      <button id="btn-quick-change" class="btn btn-hide-mobile" type="button" title="Toggle change since 1990-1992 diverging view">
+        Δ Change (<span class="num">1990–92</span>)
+      </button>
+    </div>
+
+    <div class="footer-sources">
+      <div class="footer-credits-line">
+        <strong>Sources:</strong>
+        Wealth (settled Africa):
+        <strong>AI &amp; Global Development Lab</strong> (Pettersson, Kakooei, Ortheden, Johansson &amp; Daoud, <em>IJCAI <span class="num">2023</span></em>) ·
+        <span class="num">24</span>h Fires: <strong>NASA FIRMS MODIS C<span class="num">6.1</span></strong> ·
+        <span class="num">7</span>d Quakes: <strong>USGS</strong> ·
+        Outlines: <strong>Natural Earth</strong>.
+      </div>
+      <div class="footer-retrieved-line">
+        <strong>Snapshot:</strong> <span id="retrieval-time-lbl" class="num">2026-11-02 21:01 UTC</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="globe-notes" aria-labelledby="notes-title">
+    <form method="dialog"><button class="btn" aria-label="Close">Close ×</button></form>
+    <h2 id="notes-title">Hazards Meet Hardship</h2>
+    <p>Drag to rotate and scroll or pinch to zoom. Select a hexagon in Africa to see its estimated wealth over time. Switch to <b>Change</b> to compare the selected period with 1990–1992.</p>
+    <h3>What does the globe measure?</h3>
+    <p>The timeline changes wealth estimates only. Each hexagon averages predictions for settled areas from satellite imagery. Higher values on the International Wealth Index indicate greater material wealth. The globe displays model estimates without their uncertainty intervals.</p>
+    <p>The fire and earthquake layers start with observations retrieved on 2 November 2026 at 21:01 UTC. The fire layer covers 24 hours. The earthquake layer covers seven days and can be refreshed separately. Overlap with earlier wealth estimates describes where events occurred. It cannot establish how hazards affected wealth.</p>
+    <h3>Sources and credits</h3>
+    <p>AI and Global Development Lab. <a href="https://doi.org/10.24963/ijcai.2023/684">Pettersson, Kakooei, Ortheden, Johansson and Daoud (2023)</a>. We averaged <a href="https://huggingface.co/datasets/cjerzak/TemporalNeighborhoodMaterialWealthAfrica">the published wealth estimates</a> by H3 cell at two resolutions. Reuse is subject to the <a href="wealth-license.txt">BigScience RAIL licence and use restrictions</a>.</p>
+    <p>We acknowledge the use of data from NASA’s <a href="https://firms.modaps.eosdis.nasa.gov/">Fire Information for Resource Management System (FIRMS)</a>, part of NASA’s Earth Science Data and Information System. MODIS Collection 6.1 detections may include multiple observations of a fire. <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php">USGS earthquake feed</a> for magnitude 2.5 and above. Country outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+    <p><a href="libraries.txt">Three.js and H3 licences</a> · <a href="/research/">Research</a> · <a href="/">Adel Daoud</a></p>
+  </dialog>
+  <noscript><p class="no-globe">This globe needs JavaScript. <a href="/research/">Browse the research instead.</a></p></noscript>
+  <!-- Bundled Libraries (Read-Only Vendor) -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/h3-js.umd.js"></script>
+
+  <!-- Bundled Read-Only Datasets (Work from file:// and http://) -->
+  <script src="data/countries_110m.js"></script>
+  <script src="data/wealth_h3_r3.js"></script>
+  <script src="data/wealth_h3_r4.js"></script>
+  <script src="data/fires_modis_24h.js"></script>
+  <script src="data/quakes_usgs_week.js"></script>
+
+  <!-- Main Application Script -->
+  <script src="globe.js"></script>
+</body>
+</html>

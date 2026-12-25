@@ -100,11 +100,11 @@
 .atlas-key-item { display: inline-flex; align-items: center; gap: 7px; }
 .atlas-key-item i { width: 12px; height: 12px; border: 2px solid; background: currentColor; border-radius: 50%; }
 .atlas-key-item .hollow { background: transparent; }
-.atlas-bridge i { width: 22px; height: 5px; background: #b7bfbe; border: none; border-radius: 8px; }
+.atlas-bridge i { width: 23px; height: 6px; background: #97a2a3; border: none; border-radius: 8px; box-shadow: 0 -7px 0 -2px #97a2a3; margin-top: 5px; }
 #atlas-guide { text-align: center; font-size: 14px; margin: 16px 0 0; color: var(--quiet); }
 .atlas-related { justify-content: center; gap: 10px 32px; margin-top: 26px; font-size: 16px; font-weight: 500; }
 .atlas-related span { margin-left: 4px; }
-.atlas-chart.timeline .atlas-label { font-size: clamp(12px,1.58vw,14px); text-align: left; left: 8px; transform: translateY(-50%); }
+.atlas-chart.timeline .atlas-label { font-size: clamp(12px,1.55vw,14px); text-align: left; left: 8px; transform: translateY(-50%); }
 .atlas-tip {
   z-index: 10; position: absolute; width: min(350px, 95%); pointer-events: none;
   font: 600 18px/1.26 var(--serif); color: white; background: #21262c; border-radius: 8px;
@@ -145,7 +145,7 @@ html:has(.atlas-dialog[open]) { overflow: hidden; }
   body:has(.atlas) .social-links { margin-inline: auto; }
 }
 @media (min-width: 1160px) {
-  body:has(.atlas) .header-wrapper { max-width: 1240px; }
+  body:has(.atlas) .header-wrapper { max-width: 1320px; }
   body:has(.atlas) .nav-link { padding-inline: .5rem; }
 }
 @media (max-width: 768px) {
@@ -157,7 +157,7 @@ html:has(.atlas-dialog[open]) { overflow: hidden; }
   .atlas-key { font-size: 12px; margin: 0 12px; padding: 12px 0; gap: 10px 14px; }
   .atlas-key-item { gap: 5px; }
   .atlas-key-item i { width: 10px; height: 10px; }
-  .atlas-bridge i { height: 4px; width: 16px; }
+  .atlas-bridge i { height: 6px; width: 18px; }
   .atlas-related { font-size: 14px; gap: 12px 22px; }
   .atlas-body { padding: 0 20px 24px; }
   #atlas-guide .atlas-keys { display: none; }
@@ -178,4 +178,83 @@ html:has(.atlas-dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .atlas *, .atlas *::before { transition: none !important; }
+}
+
+/* Searchable catalogue */
+.library { padding: 22px 0 0; }
+.library-tools { margin-bottom: 12px; }
+.library-search {
+  display:flex; align-items:center; gap:14px; padding: 0 18px;
+  background:var(--paper); border:1px solid #c9c4bd; border-radius:10px;
+}
+.library-search:focus-within { outline:2px solid #346159; outline-offset:2px; }
+.library-search svg { width:21px; height:21px; fill:none; stroke:var(--quiet); stroke-width:1.75; }
+.library-search input {
+  flex:1; min-width:0; border:none; font:inherit; height:56px; background:none; color:var(--ink);
+}
+.library-search input:focus-visible { outline:none; }
+.library-filters, .library-row, .paper-tags { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.library-filters { margin:12px 0 20px; }
+.library-filters select {
+  color:var(--ink); font:inherit; font-size:14px; background:var(--paper);
+  border:1px solid #c9c4bd; border-radius:7px; padding:8px 10px; height:42px;
+  min-width:0; max-width:100%; flex:1; cursor:pointer;
+}
+.library-filters .lib-topic { flex:2.4; }
+.library-row { font-size:14px; color:var(--quiet); }
+.library-row a { margin-left:auto; }
+.library-row button { color:var(--rust); text-decoration:underline; text-underline-offset:3px; }
+.paper-row {
+  display:grid; grid-template-columns: minmax(0,24%) minmax(0,1fr);
+  gap:32px; border-top:1px solid #cbc6bf; padding:28px 0; scroll-margin-top:11rem;
+}
+.paper-row figure { align-self:start; }
+.paper-row figure a { display:inline-block; }
+.paper-row figure > a { display:block; }
+.paper-row img { width:100%; height:152px; object-fit:contain; background:white; border-radius:6px; }
+.paper-row figcaption { margin-top:6px; font-size:12px; color:var(--quiet); }
+.paper-year { font-size:13px; font-weight:500; color:#5f534e; font-variant-numeric:tabular-nums; }
+.paper-row h2 { font-size:clamp(21px,2.1vw,27px); line-height:1.2; margin:4px 0 10px; letter-spacing:-.012em; }
+.paper-row h2 a { color:var(--ink); }
+.paper-row h2 a:hover { color:var(--rust); }
+.paper-info { min-width:0; grid-column:2; grid-row:1; }
+.paper-info p { font-size:15px; line-height:1.55; }
+.paper-info .paper-journal { margin-top:3px; color:var(--quiet); font-style:italic; font-family:var(--serif); font-size:17px; }
+.paper-row:not(:has(figure)) .paper-year { color:#5f534e; }
+.paper-tags { gap:6px 16px; margin-top:12px; }
+.paper-tags a { font-size:13px; font-weight:500; border-bottom:1px solid #c9a497; }
+.paper-tags a:hover { text-decoration:none; border-color:currentColor; }
+.lib-empty { padding:30px 0; }
+@media (min-width:769px) {
+  .paper-row:not(:has(figure)) { grid-template-columns:1fr; }
+  .paper-row:not(:has(figure)) .paper-info { display:grid; grid-template-columns:24% minmax(0,1fr); column-gap:32px; grid-column:1; }
+  .paper-row:not(:has(figure)) .paper-info > * { grid-column:2; }
+  .paper-row:not(:has(figure)) .paper-info .paper-year { grid-column:1; grid-row:1; padding-top:9px; font-size:15px; }
+}
+@media (max-width:768px) {
+  .library { padding-top:6px; }
+  .library-filters .lib-topic { flex-basis:100%; }
+  .library-filters { gap:8px; }
+  .paper-row { gap:16px; }
+  .paper-row img { height:110px; }
+  .paper-row:not(:has(figure)) { display:block; }
+  .library-search { padding:0 10px; gap:8px; }
+  .library-search input { font-size:16px; height:50px; }
+}
+@media (max-width:660px) {
+  .atlas-switch button { padding:0 9px; font-size:14px; gap:5px; }
+  .atlas-switch svg { width:16px; height:16px; }
+  .library-row { gap:8px; font-size:12px; }
+  .library-filters select { font-size:13px; padding:6px; }
+}
+@media (max-width:540px) {
+  .paper-row { display:block; padding:22px 0; }
+  .paper-row figure { margin-bottom:10px; }
+  .paper-row img { height:152px; }
+  .paper-info p { font-size:14px; }
+  .library-search input::placeholder { font-size:13px; }
+}
+@media (max-width:370px) {
+  .atlas-switch svg { display:none; }
+  .library-search input::placeholder { font-size:12px; }
 }

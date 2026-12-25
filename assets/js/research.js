@@ -10,16 +10,16 @@
   // Map coordinates in fractions of the width, then vertical positions in pixels.
   // Narrow screens use two columns. Short names label the mobile timeline.
   const themes = [
-    {id:'scarcity', name:'Scarcity &\neconomic sociology', short:'Scarcity', color:'#17665f', x:.122, y:145, mobile:[0,0]},
-    {id:'poverty', name:'Poverty &\nnutrition', short:'Poverty', color:'#994615', x:.369, y:138, mobile:[1,0]},
+    {id:'scarcity', name:'Political economy,\neconomic sociology\n& scarcity', short:'Pol. economy', color:'#17665f', x:.122, y:145, mobile:[0,0]},
+    {id:'poverty', name:'Global poverty\n& nutrition', short:'Poverty', color:'#994615', x:.369, y:138, mobile:[1,0]},
     {id:'aid', name:'The IMF &\ndevelopment aid', short:'IMF & aid', color:'#ac3943', x:.616, y:141, mobile:[1,1]},
-    {id:'earth', name:'Earth observation\n& poverty mapping', short:'Satellites', color:'#4b711e', x:.867, y:145, mobile:[1,2]},
+    {id:'earth', name:'Computer vision,\nearth observation\n& poverty mapping', short:'Vision & EO', color:'#4b711e', x:.867, y:145, mobile:[1,2]},
     {id:'health', name:'Disasters &\npopulation health', short:'Health', color:'#73528b', x:.218, y:308, mobile:[0,1]},
-    {id:'causal', name:'Causal inference &\nmachine learning', short:'Causality', color:'#135c88', x:.493, y:318, mobile:[0,2]},
+    {id:'causal', name:'Causal machine learning', short:'Causal ML', color:'#135c88', x:.493, y:318, mobile:[0,2]},
     {id:'text', name:'Language models\n& text analysis', short:'Text & AI', color:'#983057', x:.774, y:311, mobile:[.5,3]}
   ];
   const byId = Object.fromEntries(themes.map(t => [t.id, t]));
-  const name = t => t.name.replace('\n',' ');
+  const name = t => t.name.replaceAll('\n',' ');
   const yearMin = papers.at(-1).year, yearMax = papers[0].year;
   const years = Array.from({length: yearMax - yearMin + 1}, (_,i) => yearMin + i);
   const chart = find('.atlas-chart'), tip = find('.atlas-tip');
@@ -254,21 +254,22 @@
     const diameter = Math.round(spacing * 1.21);
     chart.style.setProperty('--dot',diameter+'px');
     chart.style.setProperty('--hit',Math.floor(spacing * 1.55)+'px');
-    const rowHeight = 11.65 * spacing + 52;
+    const rowHeight = 11.65 * spacing + 70;
     const scale = mobile ? 1 : Math.min(1, .6 + width / 2350);
-    const height = mobile ? rowHeight * 3 + spacing * 8 + 60 : 482 * scale;
+    const height = mobile ? rowHeight * 3 + spacing * 8 + 78 : 482 * scale + 24;
     chart.style.height = height + 'px';
     for (const t of themes) {
       const {points,radius} = cluster(t,spacing);
       const [col,row] = t.mobile;
       const x = width * (mobile ? .25 + col * .5 : t.x);
-      const y = mobile ? row * rowHeight + 46 + (row === 3 ? 4 : 5.65) * spacing : t.y * scale;
+      const y = mobile ? row * rowHeight + 64 + (row === 3 ? 4 : 5.65) * spacing : t.y * scale + 24;
       Object.assign(t,{x0:x,y0:y,radius});
       position(t.bubble,x,y);
       t.bubble.style.width = t.bubble.style.height = 2*radius+'px';
       t.bubble.hidden = false;
-      t.label.textContent = t.name;
-      position(t.label,x,mobile ? row*rowHeight + 24 : (t.y < 200 ? y-radius-30 : y+radius+31));
+      t.label.textContent = mobile && t.id === 'causal' ? 'Causal\nmachine learning' : t.name;
+      const gap = t.name.split('\n').length === 3 ? 41 : 30;
+      position(t.label,x,mobile ? row*rowHeight + 33 : (t.y < 200 ? y-radius-gap : y+radius+31));
       points.forEach(([dx,dy],i) => position(dotMap.get(t.works[i]),x+dx,y+dy));
     }
     for (const [key, list] of bridges) {
@@ -289,7 +290,7 @@
       hit.addEventListener('click', () => listWorks(a,b));
       color(hit,a);
       hint(hit, () => showTip(hit, name(a) + ' × ' + name(b),
-        list.length + (list.length === 1 ? ' shared work' : ' shared works'), key));
+        list.length + (list.length === 1 ? ' work on both topics' : ' works on both topics'), key));
       backdrop.append(path,hit);
     }
     for (const t of themes) {
@@ -312,14 +313,14 @@
     const lanes = mobile ? years.slice().reverse() : themes;
     const slots = mobile ? themes : years;
     const center = i => margin + (i+.5) * span;
-    let offset = mobile ? 87 : 12;
+    let offset = mobile ? 110 : 12;
     const boundaries = [];
     lanes.forEach((lane,i) => {
       const cells = slots.map(slot => {
         const [year,t] = mobile ? [lane,slot] : [slot,lane];
         return t.works.filter(p => p.year === year);
       });
-      const height = Math.max(mobile ? 32 : 60, 12 + Math.ceil(Math.max(...cells.map(c=>c.length))/cols)*pitch);
+      const height = Math.max(mobile ? 32 : 70, 12 + Math.ceil(Math.max(...cells.map(c=>c.length))/cols)*pitch);
       const y = offset + height/2;
       if (mobile) tick(lane,19,y);
       else position(lane.label,6,y);
@@ -337,8 +338,8 @@
     });
     themes.forEach((t,i) => {
       t.bubble.hidden = true;
-      t.label.textContent = mobile ? t.short : t.name;
-      if (mobile) position(t.label,center(i)-4,74);
+      t.label.textContent = mobile ? t.short : (t.id === 'causal' ? 'Causal\nmachine learning' : t.name);
+      if (mobile) position(t.label,center(i)-6,96);
     });
     if (!mobile) years.forEach((year,i) => {
       const ends = i === 0 || i === years.length-1;
@@ -348,7 +349,7 @@
     chart.style.height = offset + (mobile ? 6 : 46) + 'px';
     for (const y of boundaries) backdrop.append(makeSvg('line','atlas-axis',{x1:0,x2:width,y1:y,y2:y}));
     slots.forEach((slot,i) => {
-      backdrop.append(makeSvg('line','atlas-axis',{x1:center(i),x2:center(i),y1:mobile?87:12,y2:offset,'stroke-dasharray':'2 5'}));
+      backdrop.append(makeSvg('line','atlas-axis',{x1:center(i),x2:center(i),y1:mobile?110:12,y2:offset,'stroke-dasharray':'2 5'}));
     });
   }
   function render(animate) {
@@ -367,10 +368,7 @@
     find('.atlas-bridge').hidden = timeline;
     find('.atlas-help').textContent = timeline
       ? 'Select a dot for details or a theme for its works.'
-      : 'Select a dot for details, a theme for its works or a line for works they share.';
-    root.querySelectorAll('[data-view]').forEach(el => {
-      el.setAttribute('aria-pressed',String((el.dataset.view === 'timeline') === timeline));
-    });
+      : 'Select a dot for details, a theme for its papers, or a line for papers on both topics.';
     if (timeline) drawTimeline(width,mobile);
     else drawMap(width,mobile);
     for (const [el,[x,y]] of old) {
@@ -378,17 +376,111 @@
         {duration:500,easing:'cubic-bezier(.22,.85,.25,1)'});
     }
   }
-  root.querySelectorAll('[data-view]').forEach(el => {
-    el.onclick = () => {
-      const next = el.dataset.view === 'timeline';
-      if (timeline !== next) { timeline = next; render(true); }
+  // Keep the list in the HTML so readers and search engines can see it without JS.
+  const library = find('#papers');
+  const controls = [...root.querySelectorAll('[data-view]')];
+  const params = new URLSearchParams(location.search);
+  let view = library ? 'papers' : 'map';
+
+  function saveState() {
+    if (!library || !/^https?:$/.test(location.protocol)) return;
+    const url = new URL(location.href);
+    const values = {
+      view:view === 'papers' ? '' : view,
+      q:find('.library-search input').value.trim(), theme:find('.lib-topic').value,
+      status:find('.lib-status').value, sort:find('.lib-sort').value
     };
-  });
-  for (const sel of ['.atlas-stage','.atlas-switch','#atlas-guide']) find(sel).hidden = false;
-  render(false);
+    for (const [k,v] of Object.entries(values)) {
+      if (!v || (k === 'sort' && v === 'featured')) url.searchParams.delete(k);
+      else url.searchParams.set(k,v);
+    }
+    history.replaceState(null,'',url);
+  }
+
+  function setupLibrary() {
+    const input = find('.library-search input'), topic = find('.lib-topic');
+    const status = find('.lib-status'), order = find('.lib-sort'), clear = find('.lib-reset');
+    const results = find('.library-results');
+    const fold = value => value.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'')
+      .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    const records = papers.map(p => {
+      const topics = [p.theme,p.also].filter(Boolean);
+      const text = [p.title,p.authors,p.venue,p.year,p.url,...p.keywords,...topics.map(id=>name(byId[id]))];
+      return {p,topics,haystack:fold(text.join(' ')),node:document.getElementById('paper-'+p.scholar)};
+    });
+    for (const t of themes) topic.add(new Option(name(t),t.id));
+    input.value = params.get('q') || '';
+    for (const [key,select] of [['theme',topic],['status',status],['sort',order]]) {
+      const initial = params.get(key);
+      if ([...select.options].some(o=>o.value === initial)) select.value = initial;
+    }
+
+    function filter() {
+      const words = fold(input.value).split(/\s+/).filter(Boolean);
+      let count = 0;
+      for (const {p,topics,haystack,node} of records) {
+        const match = (!topic.value || topics.includes(topic.value))
+          && (!status.value || status.value === p.status)
+          && words.every(word => haystack.includes(word));
+        node.hidden = !match;
+        if (match) count++;
+      }
+      find('.library-row [role=status]').textContent = count + ' of ' + papers.length + ' works';
+      find('.lib-empty').hidden = count !== 0;
+      clear.hidden = !(input.value || topic.value || status.value);
+      saveState();
+    }
+    function sort() {
+      records.sort(({p:a},{p:b}) => {
+        if (order.value === 'featured' && !!a.figure !== !!b.figure) return a.figure ? -1 : 1;
+        return (order.value === 'oldest' ? a.year-b.year : b.year-a.year) || a.title.localeCompare(b.title);
+      });
+      results.append(...records.map(r=>r.node));
+      filter();
+    }
+    input.oninput = filter;
+    topic.onchange = filter;
+    status.onchange = filter;
+    order.onchange = sort;
+    clear.onclick = () => {
+      input.value = topic.value = status.value = '';
+      filter();
+      input.focus();
+    };
+    results.addEventListener('click', e => {
+      const tag = e.target.closest('.paper-tags a');
+      if (!tag || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      input.value = tag.textContent;
+      topic.value = status.value = '';
+      filter();
+      root.scrollIntoView({block:'start'});
+    });
+    find('.library-tools').hidden = false;
+    sort();
+  }
+
+  function setView(next, animate = false) {
+    const previous = view;
+    view = next;
+    timeline = view === 'timeline';
+    if (library) library.hidden = view !== 'papers';
+    find('.atlas-stage').hidden = find('#atlas-guide').hidden = view === 'papers';
+    controls.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.view === view)));
+    if (view === 'papers') hideTip();
+    else render(animate && previous !== 'papers');
+    saveState();
+  }
+  for (const el of controls) el.onclick = () => {
+    if (view !== el.dataset.view) setView(el.dataset.view,true);
+  };
+  find('.atlas-switch').hidden = false;
+  const initial = params.get('view') || root.dataset.start;
+  if (library) setupLibrary();
+  setView(controls.some(btn=>btn.dataset.view === initial) ? initial : view);
   let width = chart.clientWidth;
   new ResizeObserver(() => {
-    if (width === chart.clientWidth) return;
+    if (!chart.clientWidth || width === chart.clientWidth || view === 'papers') return;
     width = chart.clientWidth;
     render(false);
   }).observe(chart);

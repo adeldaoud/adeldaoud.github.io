@@ -161,3 +161,18 @@
     max-width: $content-width;
   }
 }
+
+@media (min-width: 769px) {
+  .header-wrapper { max-width: 1320px; }
+  .nav-list { gap: .22rem; }
+  .nav-link { padding-inline: .5rem; }
+  .social-links { margin-inline: auto; }
+}
+@media (min-width: 769px) and (max-width: 940px) {
+  .header-wrapper { gap: .5rem; }
+  .nav-link { font-size: .79rem; padding-inline: .28rem; }
+  .nav-list { gap: .1rem; }
+}
+@media (min-width: 1220px) {
+  .social-links { margin: 0; }
+}

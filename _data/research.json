@@ -273,7 +273,6 @@
     ],
     "selection": "scarcity",
     "position": 1,
-    "featured": 8,
     "figure": {
       "file": "2018-unifying-studies-of-scarcity-abundance-and-sufficiency-f1.jpg",
       "label": "Figure 1",
@@ -758,7 +757,6 @@
     "pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5488917/pdf/pnas.201617353.pdf",
     "selection": "imf",
     "position": 1,
-    "featured": 3,
     "figure": {
       "file": "2017-impact-of-international-monetary-fund-programs-on-f1.jpg",
       "label": "Figure 1",
@@ -858,7 +856,6 @@
     "edition": "Author version",
     "selection": "imf",
     "position": 2,
-    "featured": 9,
     "figure": {
       "file": "2019-structural-adjustment-state-capacity-and-child-health-f2.jpg",
       "label": "Figure 2",
@@ -1095,7 +1092,6 @@
     "position": 1,
     "sourcePdf": "https://research.chalmers.se/publication/535671/file/535671_Fulltext.pdf",
     "license": "by",
-    "featured": 5,
     "figure": {
       "file": "2023-using-satellite-images-and-deep-learning-to-f2.jpg",
       "label": "Figure 2",
@@ -1131,7 +1127,6 @@
     "pdf": "https://www.ijcai.org/proceedings/2023/0684.pdf",
     "selection": "earth",
     "position": 3,
-    "featured": 1,
     "figure": {
       "file": "2023-time-series-of-satellite-imagery-improve-deep-f5.jpg",
       "label": "Figure 5",
@@ -1525,7 +1520,6 @@
     "position": 1,
     "sourcePdf": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8480922.1/PMC8480922.1.pdf",
     "license": "by",
-    "featured": 2,
     "figure": {
       "file": "2021-heterogeneity-in-cognitive-disability-after-a-major-f2.jpg",
       "label": "Figure 2",
@@ -1755,7 +1749,6 @@
     "edition": "Preprint",
     "selection": "statistics",
     "position": 1,
-    "featured": 7,
     "figure": {
       "file": "2023-statistical-modeling-the-three-cultures-f1.jpg",
       "label": "Figure 1",
@@ -1790,7 +1783,6 @@
     "canFetch": true,
     "selection": "causal",
     "position": 3,
-    "featured": 4,
     "figure": {
       "file": "2023-image-based-treatment-effect-heterogeneity-f3.jpg",
       "label": "Figure 3",
@@ -2452,7 +2444,6 @@
     "position": 4,
     "sourcePdf": "https://research.chalmers.se/publication/547180/file/547180_Fulltext.pdf",
     "license": "by",
-    "featured": 6,
     "figure": {
       "file": "2022-conceptualizing-treatment-leakage-in-text-based-causal-f3.jpg",
       "label": "Figure 3",
@@ -2726,7 +2717,7 @@
     "year": 2027,
     "title": "Planetary Causal Inference",
     "subtitle": "Understanding the Environment, Society, and Economy through Earth Observation and AI Systems",
-    "authors": "Connor T. Jerzak and Adel Daoud",
+    "authors": "Adel Daoud and Connor T. Jerzak",
     "venue": "Cambridge University Press",
     "status": "planned",
     "dateLabel": "Planned for late 2027",
@@ -2747,7 +2738,7 @@
     "theme": "statistics",
     "year": 2027,
     "title": "Trinity of Statistical Learning",
-    "authors": "Adel Daoud, Xiao-Li Meng, James Bailie and Kyla Chasalow",
+    "authors": "James Bailie, Kyla Chasalow, Adel Daoud and Xiao-Li Meng",
     "venue": "Deep Statistics 288",
     "status": "planned",
     "dateLabel": "Planned for 2027",

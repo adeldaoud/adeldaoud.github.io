@@ -10,9 +10,12 @@ permalink: /research/books/
 
 ## Planetary Causal Inference
 
+{% assign planetary = site.data.research | where: 'id', 'planetary-causal-inference' | first %}
+{{ planetary.authors | escape }}
+
 **Planned for late 2027 · Cambridge University Press** · [Book website](https://planetarycausalinference.org/book-launch/)
 
-Connor T. Jerzak and I are writing *Planetary Causal Inference* about how researchers can combine Earth observation, machine learning and causal inference to study social questions across different geographical scales.
+*Planetary Causal Inference* explores how researchers can combine Earth observation, machine learning and causal inference to study social questions across different geographical scales.
 
 This framework explores how social science can benefit from EO data to advance understanding of humans as a species and their impact on their environment, society, and economy.
 
@@ -30,9 +33,12 @@ We have created a website for the book [planetarycausalinference.org](https://pl
 
 ## Trinity of Statistical Learning
 
+{% assign trinity = site.data.research | where: 'id', 'trinity-of-statistical-learning' | first %}
+{{ trinity.authors | escape }}
+
 **Planned for 2027**
 
-I am writing *Trinity of Statistical Learning* with Xiao-Li Meng, James Bailie and Kyla Chasalow. The book grew out of our Deep Statistics 288 course.
+*Trinity of Statistical Learning* grew out of our Deep Statistics 288 course.
 
 How can we combine household surveys and satellite images to study poverty? A survey describes the people who answered it. An image records what a satellite could see at a particular place and time. Connecting the two raises three statistical questions.
 

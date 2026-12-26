@@ -499,10 +499,8 @@
     }
     function sort() {
       records.sort(({p:a},{p:b}) => {
-        if (order.value === 'featured') {
-          const priority = p => p.featured || (p.selection ? 10 : 11);
-          if (priority(a) !== priority(b)) return priority(a) - priority(b);
-        }
+        // Use the same stars as the map and Special mentions filter.
+        if (order.value === 'featured' && !!a.starred !== !!b.starred) return a.starred ? -1 : 1;
         return (order.value === 'oldest' ? a.year-b.year : b.year-a.year) || a.title.localeCompare(b.title);
       });
       results.append(...records.map(r=>r.node));

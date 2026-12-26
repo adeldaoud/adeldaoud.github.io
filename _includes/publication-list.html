@@ -28,7 +28,10 @@
     </div>
   </div>
   <div class="library-results">
-    {% assign sorted_papers = site.data.research | sort: 'year' | reverse %}
+    {% assign by_year = site.data.research | sort: 'year' | reverse %}
+    {% assign starred = by_year | where_exp: "paper", "paper.starred == true" %}
+    {% assign other = by_year | where_exp: "paper", "paper.starred != true" %}
+    {% assign sorted_papers = starred | concat: other %}
     {% for paper in sorted_papers %}
       {% include paper-row.html %}
     {% endfor %}

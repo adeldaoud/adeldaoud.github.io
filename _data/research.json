@@ -59,7 +59,8 @@
         330.06,
         269.47
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "9yKSN-GCB0IC",
@@ -88,7 +89,8 @@
         394.18,
         280.65
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "qjMakFHDy7sC",
@@ -240,7 +242,8 @@
         416.53,
         544.18
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "GnPB-g6toBAC",
@@ -272,7 +275,8 @@
         280.65,
         268.29
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "NhqRSupF_l8C",
@@ -358,7 +362,11 @@
       "Abundance"
     ],
     "pdf": "https://osf.io/7xbv9/download",
-    "edition": "Author version"
+    "edition": "Author version",
+    "quote": {
+      "text": "If the quantity of wants is less than the quantity of available resources, that is W < R, then abundance is present.",
+      "page": 1
+    }
   },
   {
     "scholar": "5ugPr518TE4C",
@@ -372,7 +380,22 @@
     "keywords": [
       "Famine",
       "Food security"
-    ]
+    ],
+    "figure": {
+      "file": "2024-a-theory-of-famines-response-f1.jpg",
+      "alt": "The holistic model of absolute scarcity, abundance and sufficiency.",
+      "width": 1661,
+      "height": 972,
+      "clip": [
+        67.59,
+        118.76,
+        530.06,
+        389.47
+      ],
+      "label": "Figure 1",
+      "page": 13,
+      "edition": "Author manuscript"
+    }
   },
   {
     "scholar": "SP6oXDckpogC",
@@ -388,7 +411,11 @@
       "Scarcity"
     ],
     "pdf": "https://osf.io/snq6u/download",
-    "edition": "Author version"
+    "edition": "Author version",
+    "quote": {
+      "text": "For each particular h and g, if the quantity of wants exceeds the number of available resources, that is W > R, then scarcity is present.",
+      "page": 1
+    }
   },
   {
     "scholar": "u5HHmVD_uO8C",
@@ -417,6 +444,10 @@
         555.94,
         381.82
       ]
+    },
+    "related": {
+      "url": "https://www.gu.se/sites/default/files/2020-05/2012_9_Haller%C3%B6d_Rothstein_Daoud_Nandy.pdf",
+      "label": "Earlier working paper · 70 countries"
     }
   },
   {
@@ -480,7 +511,8 @@
         555.35,
         525.35
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "Wp0gIr-vW9MC",
@@ -703,7 +735,8 @@
         285.94,
         209.47
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "O3NaXMp0MMsC",
@@ -935,7 +968,8 @@
         431.24,
         664.76
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "uLbwQdceFCQC",
@@ -969,7 +1003,8 @@
         477.71,
         548.88
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "fEOibwPWpKIC",
@@ -1037,7 +1072,8 @@
         393,
         418.88
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "V3AGJWp-ZtQC",
@@ -1072,7 +1108,8 @@
         558.29,
         304.76
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "tKAzc9rXhukC",
@@ -1129,14 +1166,18 @@
       "width": 1661,
       "height": 691,
       "page": 9,
-      "printedPage": 9,
       "clip": [
         52.29,
         279.35,
         295.94,
         380.65
-      ]
-    }
+      ],
+      "fromPdf": true
+    },
+    "pdf": "/assets/papers/2024-predictive-uncertainty-accepted.pdf",
+    "edition": "Accepted manuscript",
+    "sourcePdf": "https://doi.org/10.1109/tgrs.2024.3392605",
+    "notice": "© 2024 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works."
   },
   {
     "scholar": "kzcrU_BdoSEC",
@@ -1340,7 +1381,27 @@
       "Conflict",
       "Inequality",
       "Satellite imagery"
-    ]
+    ],
+    "pdf": "/assets/papers/2026-economic-horizontal-inequality-socarxiv.pdf",
+    "edition": "SocArXiv preprint · June 2026",
+    "sourcePdf": "https://osf.io/download/kehbm/",
+    "license": "by",
+    "figure": {
+      "file": "2026-economic-horizontal-inequality-f4.jpg",
+      "alt": "Relative wealth by ethnic group in Côte d’Ivoire in 2002.",
+      "width": 1661,
+      "height": 1602,
+      "clip": [
+        122.29,
+        227.59,
+        469.47,
+        562.41
+      ],
+      "label": "Figure 4",
+      "page": 10,
+      "fromPdf": true,
+      "edition": "SocArXiv"
+    }
   },
   {
     "scholar": "JoZmwDi-zQgC",
@@ -1597,7 +1658,8 @@
         471.82,
         614.18
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "fPk4N6BV_jEC",
@@ -1646,7 +1708,8 @@
         501.82,
         569.47
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "1qzjygNMrQYC",
@@ -1710,7 +1773,8 @@
         561.24,
         251.82
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "VOx2b1Wkg3QC",
@@ -1807,7 +1871,8 @@
         468.29,
         519.47
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "Tiz5es2fbqcC",
@@ -2296,7 +2361,12 @@
     ],
     "pdf": "https://openreview.net/pdf/b1d35e096571c5a254c45c8e75f28a89926589bd.pdf",
     "edition": "Workshop version",
-    "requestBackup": true
+    "requestBackup": true,
+    "quote": {
+      "text": "However, a challenge in EO-based causal inference lies in balancing the trade-off between capturing fine-grained individual heterogeneity and broader contextual information.",
+      "page": 1,
+      "section": "Abstract"
+    }
   },
   {
     "scholar": "fQNAKQ3IYiAC",
@@ -2332,7 +2402,8 @@
         488.88,
         693.59
       ]
-    }
+    },
+    "starred": true
   },
   {
     "scholar": "VL0QpB8kHFEC",
@@ -2560,5 +2631,49 @@
         196.53
       ]
     }
+  },
+  {
+    "id": "ekonomisk-sociologi",
+    "kind": "book",
+    "theme": "scarcity",
+    "year": 2014,
+    "title": "Ekonomisk sociologi: en introduktion",
+    "subtitle": "Political Economy and Economic Sociology",
+    "authors": "Reza Azarian, Adel Daoud and Bengt Larsson (editors)",
+    "venue": "Liber",
+    "status": "published",
+    "url": "https://libris.kb.se/3mfl3d9f01gvwch",
+    "keywords": [
+      "Economic sociology",
+      "Political economy",
+      "Sweden"
+    ],
+    "artwork": "political-economy-book.png",
+    "alt": "Cover of Ekonomisk sociologi: en introduktion",
+    "linkLabel": "Book record",
+    "info": "political-economy-and-economic-sociology"
+  },
+  {
+    "id": "planetary-causal-inference",
+    "kind": "book",
+    "theme": "earth",
+    "also": "causal",
+    "year": 2027,
+    "title": "Planetary Causal Inference",
+    "subtitle": "Understanding the Environment, Society, and Economy through Earth Observation and AI Systems",
+    "authors": "Connor T. Jerzak and Adel Daoud",
+    "venue": "Cambridge University Press",
+    "status": "planned",
+    "dateLabel": "Planned for late 2027",
+    "url": "https://planetarycausalinference.org/book-launch/",
+    "keywords": [
+      "Earth observation",
+      "Causal inference",
+      "AI"
+    ],
+    "artwork": "planetary-causal-inference.webp",
+    "alt": "Planetary Causal Inference book illustration from the official website",
+    "linkLabel": "Book website",
+    "info": "planetary-causal-inference"
   }
 ]

@@ -1,8 +1,9 @@
-<article id="paper-{{ paper.scholar }}" class="paper-row{% unless paper.figure %} text-only{% endunless %}">
+<article id="paper-{{ paper.scholar | default: paper.id }}" class="paper-row{% unless paper.figure or paper.quote or paper.kind == "book" %} text-only{% endunless %}">
   {% include paper-figure.html %}
   <div class="paper-info">
-    <div class="paper-journal"><span class="paper-year">{{ paper.year }}</span> <span>{{ paper.venue | escape }}</span>{% if paper.status == 'working' %} <span>Working paper</span>{% endif %}</div>
+    <div class="paper-journal">{% if paper.starred %}<a class="star-link" href="{{ '/research/' | relative_url }}?starred=1" aria-label="All special mentions" title="All special mentions">★</a> {% endif %}<span class="paper-year">{{ paper.dateLabel | default: paper.year }}</span>{% if paper.kind == 'book' %} <span>Book</span>{% endif %} <span>{{ paper.venue | escape }}</span>{% if paper.status == 'working' %} <span>Working paper</span>{% endif %}</div>
     {% if include.selected %}<h3>{% else %}<h2>{% endif %}<a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a>{% if include.selected %}</h3>{% else %}</h2>{% endif %}
+    {% if paper.subtitle %}<p class="paper-subtitle">{{ paper.subtitle | escape }}</p>{% endif %}
     <p class="paper-authors">{{ paper.authors | escape }}</p>
     <div class="paper-tags" aria-label="Keywords">{% for term in paper.keywords %}<a href="{{ '/research/' | relative_url }}?q={{ term | url_encode }}">{{ term | escape }}</a>{% endfor %}</div>
     <div class="paper-actions">

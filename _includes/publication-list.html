@@ -6,7 +6,7 @@
         <input type="search" aria-label="Search by keyword, title, author, venue or year" placeholder="Search by keyword, title, author or year" autocomplete="off">
       </div>
       <select aria-label="Filter by theme" class="lib-topic"><option value="">All themes</option></select>
-      <select aria-label="Sort papers" class="lib-sort">
+      <select aria-label="Sort works" class="lib-sort">
         <option value="featured">Featured first</option><option value="recent">Newest first</option><option value="oldest">Oldest first</option>
       </select>
       <button type="button" class="lib-more" aria-controls="extra-filters" aria-expanded="false">
@@ -15,12 +15,13 @@
     </div>
     <div id="extra-filters" hidden>
       <select aria-label="Filter by publication status" class="lib-status">
-        <option value="">All types</option><option value="published">Published</option><option value="working">Working papers</option>
+        <option value="">All types</option><option value="published">Published</option><option value="working">Working papers</option><option value="book">Books</option>
       </select>
       <select aria-label="Filter by PDF access" class="lib-pdf">
         <option value="">All access</option><option value="1">PDF available</option><option value="0">By request</option>
       </select>
       <label><input type="checkbox" class="lib-figures"> With a figure or table</label>
+      <label><input type="checkbox" class="lib-starred"> ★ Special mentions</label>
     </div>
     <div class="library-row"><span role="status" aria-live="polite"></span><button type="button" class="lib-reset" hidden>Clear filters</button>
       <a href="https://scholar.google.com/citations?user=iCDKhFsAAAAJ&amp;hl=en">Google Scholar ↗</a>

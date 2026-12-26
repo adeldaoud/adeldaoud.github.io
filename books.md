@@ -10,7 +10,9 @@ permalink: /research/books/
 
 ## Planetary Causal Inference
 
-Connor Jerzak and I have started a book writing project on what we have denoted *Planetary Causal Inference*. *Planetary Causal Inference* is a framework to combining earth observation (EO), machine learning (ML), and causal inference for analyzing old and new topics in the social sciences.
+**Planned for late 2027 · Cambridge University Press** · [Book website](https://planetarycausalinference.org/book-launch/)
+
+Connor T. Jerzak and I are writing *Planetary Causal Inference* about how researchers can combine Earth observation, machine learning and causal inference to study social questions across different geographical scales.
 
 This framework explores how social science can benefit from EO data to advance understanding of humans as a species and their impact on their environment, society, and economy.
 
@@ -18,7 +20,7 @@ Traditional methods relying on tabular data, like surveys and national statistic
 
 EO data gathered via satellites offer a complementary approach that captures global, real-time information, enabling researchers to study phenomena like urbanization, poverty, conflict, and deforestation at fine spatial and temporal resolutions.
 
-We introduces the emerging field of causally-oriented EO-based ML, where spatial data derived from images are analyzed using advanced ML models to create proxies for social science metrics and for use in causal inference pipelines.
+We introduce the emerging field of causally-oriented EO-based ML, where spatial data derived from images are analyzed using advanced ML models to create proxies for social science metrics and for use in causal inference pipelines.
 
 We discuss how these planetary causal inference methods can produce high-resolution insights about global social issues, providing new ways to assess conflict, sustainable development, and a range of other phenomena.
 
@@ -40,9 +42,9 @@ Practically, it scrutinizes issues such as conceptualizing and collecting comple
 
 High-level overviews of topics such as data collection, messy data, data privacy, causality, uncertainty analysis, and deep learning are provided as needed.
 
-## Political Economy and Economic sociology
+## Political Economy and Economic Sociology
 
-Back in 2014, Reza Azarian, Bengt Larson, and I edited an anthology in Swedish on Political Economy and Economic sociology, titled "Ekonomisk sociologi : en introduktion".
+Reza Azarian, Bengt Larsson and I edited [*Ekonomisk sociologi: en introduktion*](https://libris.kb.se/3mfl3d9f01gvwch), a Swedish anthology published by Liber in 2014.
 
 The English translation of the theme is the following.
 

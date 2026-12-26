@@ -1,3 +1,7 @@
+{% if paper.kind == 'book' %}
+<a class="book-link" href="{{ paper.url | escape }}">{{ paper.linkLabel }} ↗</a>
+<a href="{{ '/research/books/' | relative_url }}#{{ paper.info }}">About the book →</a>
+{% else %}
 {% if paper.pdf %}
 <a class="paper-download" href="{{ paper.pdf | escape }}" target="_blank" rel="noopener" download{% if paper.canFetch %} data-save="Daoud-{{ paper.year }}-{{ paper.title | slugify | truncate: 64, '' }}.pdf"{% endif %} title="Download from the source. Some repositories open the PDF in a new tab.">
   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10M6 8l4 4 4-4M3 13v4h14v-4"/></svg>
@@ -16,4 +20,7 @@ Could you please share a copy of your paper “{{ paper.title }}” ({{ paper.ye
 
 Thank you.{% endcapture %}
 <a class="{% if paper.requestBackup %}paper-backup{% else %}paper-request{% endif %}" href="mailto:adel.daoud@liu.se?subject={{ subject | url_encode | replace: '+', '%20' }}&amp;body={{ message | url_encode | replace: '+', '%20' }}" title="Request a copy by email from Adel Daoud">{% if paper.requestBackup %}Request by email{% else %}Request PDF{% endif %}</a>
+{% endif %}
+{% if paper.related %}<a class="paper-backup" href="{{ paper.related.url | escape }}" rel="noopener" target="_blank">{{ paper.related.label }} ↗</a>{% endif %}
+{% if paper.notice %}<small class="paper-notice">{{ paper.notice | escape }} <a href="{{ paper.url | escape }}">DOI ↗</a></small>{% endif %}
 {% endif %}

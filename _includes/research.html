@@ -20,11 +20,14 @@
     <div class="atlas-key">
       <span class="atlas-key-item"><i></i>Published</span>
       <span class="atlas-key-item"><i class="hollow"></i>Working paper</span>
-      <span class="atlas-key-item atlas-bridge"><i></i>Thicker lines mean more papers in common</span>
+      <span class="atlas-key-item"><i class="key-star" aria-hidden="true"></i>Special mention</span>
+      <span class="atlas-key-item key-book"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 5Q8 2 2 3v15q6-1 10 2 4-3 10-2V3q-6-1-10 2Z"/><path class="spine" d="M12 5v15"/></svg>Book</span>
+      <span class="atlas-key-item key-planned"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 5Q8 2 2 3v15q6-1 10 2 4-3 10-2V3q-6-1-10 2Z"/><path class="spine" d="M12 5v15"/></svg>Planned book</span>
+      <span class="atlas-key-item atlas-bridge"><i></i>Thicker lines mean more shared works</span>
       <a href="https://scholar.google.com/citations?user=iCDKhFsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <p id="atlas-guide" hidden><span class="atlas-help">Select a dot for details, a theme for its papers, or a line for papers on both topics.</span> <span class="atlas-keys">Use arrow keys to move between dots.</span></p>
+  <p id="atlas-guide" hidden><span class="atlas-help">Select a dot or book for details, a theme for its papers, or a line for papers on both topics.</span> <span class="atlas-keys">Use arrow keys to move between dots.</span></p>
   <noscript><p>Explore the <a href="{{ '/research/articles/' | relative_url }}">illustrated selection</a> or see <a href="https://scholar.google.com/citations?user=iCDKhFsAAAAJ&amp;hl=en">all works on Google Scholar</a>.</p></noscript>
   <div class="atlas-related">
     {% if include.home %}<a href="{{ '/research/' | relative_url }}">Search all {{ site.data.research | size }} works <span aria-hidden="true">→</span></a>{% endif %}
@@ -41,7 +44,7 @@
   </dialog>
   {% if include.home %}
     {% for paper in site.data.research %}
-    <template id="paper-{{ paper.scholar }}">
+    <template id="paper-{{ paper.scholar | default: paper.id }}">
       {% include paper-figure.html %}
       <div class="paper-actions">{% include paper-access.html %}</div>
     </template>

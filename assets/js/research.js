@@ -9,14 +9,15 @@
 
   // Map coordinates in fractions of the width, then vertical positions in pixels.
   // Narrow screens use two columns. Short names label the mobile timeline.
+  // The timeline moves from substantive research to methods, independent of first year.
   const themes = [
     {id:'scarcity', name:'The Political Economy\nof Scarcity, Abundance,\nand Sufficiency', short:'Pol. economy', color:'#404f32', x:.122, y:145, mobile:[0,0]},
-    {id:'poverty', name:'Global poverty\n& nutrition', short:'Poverty', color:'#dd9c6e', x:.369, y:138, mobile:[1,0]},
-    {id:'aid', name:'The IMF &\ndevelopment aid', short:'IMF & aid', color:'#9b5031', x:.616, y:141, mobile:[1,1]},
-    {id:'earth', name:'Computer vision,\nearth observation\n& poverty mapping', short:'Vision & EO', color:'#758452', x:.867, y:145, mobile:[1,2]},
-    {id:'health', name:'Disasters &\npopulation health', short:'Health', color:'#9d8981', x:.218, y:308, mobile:[0,1]},
-    {id:'causal', name:'Causal machine learning', short:'Causal ML', color:'#252821', x:.493, y:318, mobile:[0,2]},
-    {id:'text', name:'Language models\n& text analysis', short:'Text & AI', color:'#705043', x:.774, y:311, mobile:[.5,3]}
+    {id:'poverty', name:'Global Poverty\nand Nutrition', short:'Poverty', color:'#dd9c6e', x:.369, y:138, mobile:[1,0]},
+    {id:'aid', name:'The Political Economy\nof Austerity and\nDevelopment Aid', short:'Austerity & aid', color:'#9b5031', x:.616, y:141, mobile:[1,1]},
+    {id:'health', name:'The Social Epidemiology\nof Disaster and\nPopulation Health', short:'Epidemiology', color:'#9d8981', x:.218, y:308, mobile:[0,1]},
+    {id:'text', name:'Language Models\nand Text Analysis', short:'Text & AI', color:'#705043', x:.774, y:311, mobile:[.5,3]},
+    {id:'causal', name:'The Application and\nDevelopment of Causal\nMachine Learning', short:'Causal ML', color:'#252821', x:.493, y:318, mobile:[0,2]},
+    {id:'earth', name:'Computer Vision,\nEarth Observation\nand Poverty Mapping', short:'Vision & EO', color:'#758452', x:.867, y:145, mobile:[1,2]}
   ];
   const byId = Object.fromEntries(themes.map(t => [t.id, t]));
   const name = t => t.name.replaceAll('\n',' ');
@@ -51,8 +52,11 @@
     return el;
   }
   const position = (el, x, y) => Object.assign(el.style, {left:x+'px', top:y+'px'});
-  const status = p => p.status === 'working' ? 'Working paper' : 'Published';
-  const metadata = p => [p.year, p.venue, status(p)].join(' · ');
+  const workId = p => p.scholar || p.id;
+  const isBook = p => p.kind === 'book';
+  const date = p => p.dateLabel || String(p.year);
+  const status = p => isBook(p) ? 'Book' : p.status === 'working' ? 'Working paper' : 'Published';
+  const metadata = p => [date(p),p.venue,status(p),p.starred ? '★ Special mention' : ''].filter(Boolean).join(' · ');
   const dotMap = new Map();
 
   // A line counts works assigned to this pair of themes. It is not a citation.
@@ -160,16 +164,19 @@
       tags.append(color(button('',name(t) + ' →', () => listWorks(t)),t));
     }
     body.prepend(tags, make('p','atlas-meta',metadata(p)));
+    if (p.subtitle) body.append(make('p','paper-subtitle',p.subtitle));
     body.append(make('p','',p.authors));
     // Reuse the same chart and links on the home map and in the catalogue.
-    const source = document.getElementById('paper-' + p.scholar);
+    const source = document.getElementById('paper-' + workId(p));
     const content = source.content || source;
     const figure = content.querySelector('figure');
     const actions = make('div','atlas-links');
     const access = content.querySelector('.paper-actions');
     if (access) actions.append(...access.cloneNode(true).children);
-    const scholar = 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=iCDKhFsAAAAJ&citation_for_view=iCDKhFsAAAAJ:' + encodeURIComponent(p.scholar);
-    actions.append(link(p.status === 'working' ? 'View working paper' : 'View publication',p.url),link('Google Scholar', scholar));
+    if (!isBook(p)) {
+      const scholar = 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=iCDKhFsAAAAJ&citation_for_view=iCDKhFsAAAAJ:' + encodeURIComponent(p.scholar);
+      actions.append(link(p.status === 'working' ? 'View working paper' : 'View publication',p.url),link('Google Scholar', scholar));
+    }
     body.append(actions);
     if (figure) body.append(figure.cloneNode(true));
     if (list.length < 2) return;
@@ -200,11 +207,16 @@
     chart.append(t.bubble, t.label);
     t.works.forEach((p,i) => {
       const dot = color(button('atlas-dot ' + p.status, '', () => showWork(p)),t);
-      dot.id = 'work-' + p.scholar;
+      dot.id = 'work-' + workId(p);
+      if (p.starred) dot.classList.add('starred');
+      if (isBook(p)) {
+        dot.classList.add('book');
+        dot.append(find('.key-book svg').cloneNode(true));
+      }
       dot.setAttribute('aria-label',p.title + ', ' + metadata(p));
       dot.setAttribute('aria-haspopup','dialog');
       dot.tabIndex = i === 0 ? 0 : -1;
-      hint(dot, () => showTip(dot,p.title,p.year + ' · ' + name(t),p.also && pair(p.theme,p.also)));
+      hint(dot, () => showTip(dot,p.title,[date(p),isBook(p) ? 'Book' : '',p.starred ? '★ Special mention' : '',name(t)].filter(Boolean).join(' · '),p.also && pair(p.theme,p.also)));
       dot.addEventListener('keydown', e => {
         const shift = {ArrowLeft:-1, ArrowUp:-1, ArrowRight:1, ArrowDown:1}[e.key];
         if (!shift) return;
@@ -237,7 +249,7 @@
     chart.style.setProperty('--hit',Math.floor(spacing * 1.55)+'px');
     const rowHeight = 11.65 * spacing + 70;
     const scale = mobile ? 1 : Math.min(1, .6 + width / 2350);
-    const height = mobile ? rowHeight * 3 + spacing * 8 + 78 : 482 * scale + 24;
+    const height = mobile ? rowHeight * 3 + spacing * 8 + 78 : 482 * scale + 54;
     chart.style.height = height + 'px';
     for (const t of themes) {
       const {points,radius} = cluster(t,spacing);
@@ -248,9 +260,9 @@
       position(t.bubble,x,y);
       t.bubble.style.width = t.bubble.style.height = 2*radius+'px';
       t.bubble.hidden = false;
-      t.label.textContent = mobile && t.id === 'causal' ? 'Causal\nmachine learning' : t.name;
+      t.label.textContent = t.name;
       const gap = t.name.split('\n').length === 3 ? 41 : 30;
-      position(t.label,x,mobile ? row*rowHeight + 33 : (t.y < 200 ? y-radius-gap : y+radius+31));
+      position(t.label,x,mobile ? row*rowHeight + 33 : (t.y < 200 ? y-radius-gap : y+radius+gap));
       points.forEach(([dx,dy],i) => position(dotMap.get(t.works[i]),x+dx,y+dy));
     }
     for (const [key, list] of bridges) {
@@ -285,7 +297,7 @@
     tickLayer.append(label);
   }
   function drawTimeline(width, mobile) {
-    const margin = mobile ? 42 : Math.min(181, Math.max(156,width * .245));
+    const margin = mobile ? 42 : Math.min(187, Math.max(161,width * .25));
     const span = (width - margin - (mobile ? 13 : 10)) / (mobile ? themes.length : years.length);
     const cols = span >= 38 ? 2 : 1;
     const pitch = Math.min(22,Math.floor(span / cols) - 1);
@@ -319,7 +331,7 @@
     });
     themes.forEach((t,i) => {
       t.bubble.hidden = true;
-      t.label.textContent = mobile ? t.short : (t.id === 'causal' ? 'Causal\nmachine learning' : t.name);
+      t.label.textContent = mobile ? t.short : t.name;
       if (mobile) position(t.label,center(i)-6,96);
     });
     if (!mobile) years.forEach((year,i) => {
@@ -348,8 +360,8 @@
     chart.setAttribute('aria-label',timeline ? 'Works by year and theme' : 'Works grouped by theme');
     find('.atlas-bridge').hidden = timeline;
     find('.atlas-help').textContent = timeline
-      ? 'Select a dot for details or a theme for its works.'
-      : 'Select a dot for details, a theme for its papers, or a line for papers on both topics.';
+      ? 'Select a dot or book for details. Select a theme to see its works.'
+      : 'Select a dot or book for details, a theme for its works, or a line for shared works.';
     if (timeline) drawTimeline(width,mobile);
     else drawMap(width,mobile);
     for (const [el,[x,y]] of old) {
@@ -370,7 +382,8 @@
       view:view === 'papers' ? '' : view,
       q:find('.library-search input').value.trim(), theme:find('.lib-topic').value,
       status:find('.lib-status').value, pdf:find('.lib-pdf').value,
-      figures:find('.lib-figures').checked ? '1' : '', sort:find('.lib-sort').value
+      figures:find('.lib-figures').checked ? '1' : '', starred:find('.lib-starred').checked ? '1' : '',
+      sort:find('.lib-sort').value
     };
     for (const [k,v] of Object.entries(values)) {
       if (!v || (k === 'sort' && v === 'featured')) url.searchParams.delete(k);
@@ -383,6 +396,7 @@
     const input = find('.library-search input'), topic = find('.lib-topic');
     const status = find('.lib-status'), order = find('.lib-sort'), clear = find('.lib-reset');
     const results = find('.library-results'), available = find('.lib-pdf');
+    const starred = find('.lib-starred');
     const illustrated = find('.lib-figures'), more = find('.lib-more'), extras = find('#extra-filters');
     function showFilters(show) {
       extras.hidden = !show;
@@ -394,8 +408,8 @@
     const imageCount = papers.filter(p=>p.figure).length;
     const records = papers.map(p => {
       const topics = [p.theme,p.also].filter(Boolean);
-      const text = [p.title,p.authors,p.venue,p.year,p.url,...p.keywords,...topics.map(id=>name(byId[id]))];
-      return {p,topics,haystack:fold(text.join(' ')),node:document.getElementById('paper-'+p.scholar)};
+      const text = [p.title,p.subtitle || '',p.authors,p.venue,p.year,p.url,isBook(p) ? 'book' : '',p.dateLabel || '',...p.keywords,...topics.map(id=>name(byId[id]))];
+      return {p,topics,haystack:fold(text.join(' ')),node:document.getElementById('paper-'+workId(p))};
     });
     for (const t of themes) topic.add(new Option(name(t),t.id));
     input.value = params.get('q') || '';
@@ -405,7 +419,8 @@
     }
 
     illustrated.checked = params.get('figures') === '1';
-    const extraCount = () => [status.value,available.value,illustrated.checked].filter(Boolean).length;
+    starred.checked = params.get('starred') === '1';
+    const extraCount = () => [status.value,available.value,illustrated.checked,starred.checked].filter(Boolean).length;
     showFilters(extraCount() > 0);
 
     function filter() {
@@ -413,8 +428,9 @@
       let count = 0;
       for (const {p,topics,haystack,node} of records) {
         const match = (!topic.value || topics.includes(topic.value))
-          && (!status.value || status.value === p.status)
-          && (!available.value || !!p.pdf === (available.value === '1'))
+          && (!status.value || (status.value === 'book' ? isBook(p) : status.value === p.status))
+          && (!available.value || (!isBook(p) && !!p.pdf === (available.value === '1')))
+          && (!starred.checked || p.starred)
           && (!illustrated.checked || p.figure)
           && words.every(word => haystack.includes(word));
         node.hidden = !match;
@@ -440,12 +456,12 @@
     }
     input.oninput = filter;
     topic.onchange = filter;
-    status.onchange = available.onchange = illustrated.onchange = filter;
+    status.onchange = available.onchange = illustrated.onchange = starred.onchange = filter;
     order.onchange = sort;
     clear.onclick = () => {
       input.value = topic.value = status.value = '';
       available.value = '';
-      illustrated.checked = false;
+      illustrated.checked = starred.checked = false;
       filter();
       input.focus();
     };
@@ -455,7 +471,7 @@
       e.preventDefault();
       input.value = tag.textContent;
       topic.value = status.value = available.value = '';
-      illustrated.checked = false;
+      illustrated.checked = starred.checked = false;
       filter();
       root.scrollIntoView({block:'start'});
     });

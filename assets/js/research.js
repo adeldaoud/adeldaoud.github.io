@@ -12,8 +12,8 @@
   // The timeline moves from substantive research to methods, independent of first year.
   const themes = [
     {id:'scarcity', name:'The Political Economy\nof Scarcity, Abundance,\nand Sufficiency', short:'Pol. economy', color:'#404f32', x:.122, y:145, mobile:[0,0]},
-    {id:'poverty-health', name:'Global Poverty, Health,\nand the Social Epidemiology\nof Disaster', short:'Poverty & health', color:'#dd9c6e', x:.369, y:145, mobile:[1,0]},
-    {id:'public-policy', name:'The Political Economy\nof Public Policy, Poverty,\nInequality, and Development', short:'Public policy', color:'#9b5031', x:.616, y:141, mobile:[1,1]},
+    {id:'poverty-health', name:'The Political Economy\nof Poverty, Health,\nDisasters, and Crises', short:'Poverty & health', color:'#dd9c6e', x:.369, y:145, mobile:[1,0]},
+    {id:'public-policy', name:'The Political Economy\nof Public Policy\nand Sustainability', short:'Public policy', color:'#9b5031', x:.616, y:141, mobile:[1,1]},
     {id:'text', name:'Language Models\nand Text Analysis', short:'Text & AI', color:'#705043', x:.774, y:311, mobile:[.5,3]},
     {id:'statistics', name:'Data Science and\nSocial Statistics', short:'Statistics', color:'#886d63', x:.218, y:308, mobile:[0,1]},
     {id:'causal', name:'The Application and\nDevelopment of Causal\nMachine Learning', short:'Causal ML', color:'#252821', x:.493, y:318, mobile:[0,2]},
@@ -412,7 +412,7 @@
     chart.setAttribute('aria-label',timeline ? 'Works by year and theme' : 'Works grouped by theme');
     find('.atlas-help').textContent = timeline
       ? 'Select a legend item to highlight works, or a marker to read more.'
-      : 'Select a legend item to highlight works. Thicker lines mean more shared works.';
+      : 'Select a legend item to highlight works. Thicker lines mean more works connect those two themes.';
     if (timeline) drawTimeline(width,mobile);
     else drawMap(width,mobile);
     for (const [el,[x,y]] of old) {

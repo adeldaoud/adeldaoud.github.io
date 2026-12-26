@@ -10,16 +10,16 @@ permalink: /research/articles/
     <a href="{{ '/research/' | relative_url }}">Search all {{ site.data.research | size }} works →</a>
   </div>
   <nav class="selected-index" aria-label="Selected research themes">
-    <a href="#imf">The IMF</a>
+    <a href="#imf">Public policy and sustainability</a>
     <a href="#earth">Earth observation</a>
     <a href="#statistics">Data Science and Social Statistics</a>
     <a href="#causal">Causal machine learning</a>
-    <a href="#health">Poverty, health and disasters</a>
+    <a href="#health">Poverty, health, disasters and crises</a>
     <a href="#scarcity">The Political Economy of Scarcity, Abundance, and Sufficiency</a>
   </nav>
 
   <section class="selected-group" id="imf">
-    <h2>The IMF, austerity, and children</h2>
+    <h2>The Political Economy of Public Policy and Sustainability</h2>
     <p class="theme-blurb">Loan programs from the International Monetary Fund reshape the budgets of borrowing governments, often through austerity. In a series of studies I trace how these conditions ripple down to the health and welfare of children, and ask what a fairer set of policies would look like.</p>
     {% assign selection = site.data.research | where: 'selection', 'imf' | sort: 'position' %}
     {% for paper in selection %}
@@ -55,7 +55,7 @@ permalink: /research/articles/
   </section>
 
   <section class="selected-group" id="health">
-    <h2>Global Poverty, Health, and the Social Epidemiology of Disaster</h2>
+    <h2>The Political Economy of Poverty, Health, Disasters, and Crises</h2>
     <p class="theme-blurb">Who is most likely to lose a home, go hungry or fall ill after a disaster? My co-authors and I study how poverty and public policy shape these risks, from child deprivation across countries to the long-term health of people who lost their homes in Japan.</p>
     {% assign selection = site.data.research | where: 'selection', 'health' | sort: 'position' %}
     {% for paper in selection %}

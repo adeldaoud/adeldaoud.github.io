@@ -173,7 +173,11 @@
     "keywords": [
       "Artificial scarcity",
       "Consumption"
-    ]
+    ],
+    "quote": {
+      "text": "In its simplest form, scarcity refers to the quantitative relationship between means and ends.",
+      "section": "Abstract"
+    }
   },
   {
     "scholar": "TFP_iSt0sucC",
@@ -355,10 +359,21 @@
       "file": "2021-decisions-and-structures-f3.png",
       "label": "Figure 3",
       "alt": "Division of labour and cognition in organizations.",
-      "width": 1167,
-      "height": 694,
-      "originalFile": true
-    }
+      "width": 1661,
+      "height": 1203,
+      "originalFile": true,
+      "page": 13,
+      "clip": [
+        74.65,
+        55.82,
+        501.24,
+        364.82
+      ],
+      "fromPdf": true
+    },
+    "pdf": "/assets/papers/2021-decisions-and-structures.pdf",
+    "edition": "Published version",
+    "sourcePdf": "https://doi.org/10.1111/1467-8551.12439"
   },
   {
     "scholar": "uWQEDVKXjbEC",
@@ -397,17 +412,20 @@
       "file": "2024-a-theory-of-famines-response-f1.jpg",
       "alt": "The holistic model of absolute scarcity, abundance and sufficiency.",
       "width": 1661,
-      "height": 972,
+      "height": 974,
       "clip": [
-        67.59,
-        118.76,
-        530.06,
-        389.47
+        43.47,
+        391.71,
+        443,
+        625.94
       ],
       "label": "Figure 1",
-      "page": 13,
-      "edition": "Author manuscript"
-    }
+      "page": 3,
+      "fromPdf": true
+    },
+    "pdf": "/assets/papers/2024-a-theory-of-famines-response.pdf",
+    "edition": "Published version",
+    "sourcePdf": "https://doi.org/10.1002/jid.3869"
   },
   {
     "scholar": "SP6oXDckpogC",
@@ -1700,7 +1718,25 @@
     "keywords": [
       "Humanitarian research",
       "Inequality"
-    ]
+    ],
+    "pdf": "/assets/papers/2019-north-south-inequities-in-research-collaboration.pdf",
+    "edition": "Published version",
+    "sourcePdf": "https://doi.org/10.1016/s0140-6736(19)32482-1",
+    "figure": {
+      "file": "2019-north-south-research-collaboration-panel.jpg",
+      "label": "Panel",
+      "alt": "Patterns of authorship in health research on the Syrian conflict, 2011–2018.",
+      "page": 2,
+      "width": 1427,
+      "height": 1751,
+      "clip": [
+        116.97,
+        485.24,
+        335.14,
+        753
+      ],
+      "fromPdf": true
+    }
   },
   {
     "scholar": "D_sINldO8mEC",

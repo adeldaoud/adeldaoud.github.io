@@ -17,14 +17,18 @@
   {% unless include.home %}{% include publication-list.html %}{% endunless %}
   <div class="atlas-stage" hidden>
     <div class="atlas-chart" id="atlas-chart" role="group" aria-label="Research by theme" aria-describedby="atlas-guide"></div>
-    <div class="atlas-key">
-      <span class="atlas-key-item"><i></i>Published</span>
-      <span class="atlas-key-item"><i class="hollow"></i>Working paper</span>
-      <span class="atlas-key-item"><i class="key-star" aria-hidden="true"></i>Special mention</span>
-      <span class="atlas-key-item key-book"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 5Q8 2 2 3v15q6-1 10 2 4-3 10-2V3q-6-1-10 2Z"/><path class="spine" d="M12 5v15"/></svg>Book</span>
-      <span class="atlas-key-item key-planned"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 5Q8 2 2 3v15q6-1 10 2 4-3 10-2V3q-6-1-10 2Z"/><path class="spine" d="M12 5v15"/></svg>Planned book</span>
-      <span class="atlas-key-item atlas-bridge"><i></i>Thicker lines mean more shared works</span>
+    <div class="atlas-key" role="group" aria-label="Highlight works by category">
+      <button type="button" class="atlas-key-item" data-key="published" aria-pressed="false" aria-controls="atlas-chart"><i></i>Published</button>
+      <button type="button" class="atlas-key-item" data-key="working" aria-pressed="false" aria-controls="atlas-chart"><i class="hollow"></i>Working paper</button>
+      <button type="button" class="atlas-key-item" data-key="starred" aria-pressed="false" aria-controls="atlas-chart"><i class="key-star" aria-hidden="true"></i>Special mention</button>
+      <button type="button" class="atlas-key-item key-book" data-key="book" aria-pressed="false" aria-controls="atlas-chart"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 5Q8 2 2 3v15q6-1 10 2 4-3 10-2V3q-6-1-10 2Z"/><path class="spine" d="M12 5v15"/></svg>Book</button>
+      <button type="button" class="atlas-key-item key-planned" data-key="planned" aria-pressed="false" aria-controls="atlas-chart"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 5Q8 2 2 3v15q6-1 10 2 4-3 10-2V3q-6-1-10 2Z"/><path class="spine" d="M12 5v15"/></svg>Planned book</button>
+      <button type="button" class="atlas-key-item atlas-bridge" data-key="shared" aria-pressed="false" aria-controls="atlas-chart"><i></i>Shared works</button>
       <a href="https://scholar.google.com/citations?user=iCDKhFsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="atlas-key-result">
+      <span class="atlas-count" role="status"></span>
+      <button type="button" class="atlas-reset" hidden>Show all</button>
     </div>
   </div>
   <p id="atlas-guide" hidden><span class="atlas-help">Select a dot or book for details, a theme for its papers, or a line for papers on both topics.</span> <span class="atlas-keys">Use arrow keys to move between dots.</span></p>

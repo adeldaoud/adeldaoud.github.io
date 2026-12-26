@@ -5,7 +5,11 @@
 {% elsif paper.quote %}
 <figure class="source-quote">
   <blockquote>“{{ paper.quote.text | escape }}”</blockquote>
-  <figcaption><a href="{{ paper.pdf | escape }}#page={{ paper.quote.page }}" target="_blank" rel="noopener">{{ paper.quote.section | default: "Definition" }} · PDF p. {{ paper.quote.page }} ↗</a></figcaption>
+  {% if paper.pdf and paper.quote.page %}
+    <figcaption><a href="{{ paper.pdf | escape }}#page={{ paper.quote.page }}" target="_blank" rel="noopener">{{ paper.quote.section | default: "Definition" }} · PDF p. {{ paper.quote.page }} ↗</a></figcaption>
+  {% else %}
+    <figcaption><a href="{{ paper.url | escape }}" target="_blank" rel="noopener">{{ paper.quote.section }} ↗</a></figcaption>
+  {% endif %}
 </figure>
 {% elsif paper.figure %}
 {% assign f = paper.figure %}

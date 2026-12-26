@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
 {% if page.research_map or page.permalink == '/research/articles/' %}
-<link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script defer src="{{ '/assets/js/paper-downloads.js' | relative_url }}"></script>
 {% endif %}
 

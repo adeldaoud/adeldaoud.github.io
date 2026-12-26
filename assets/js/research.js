@@ -69,6 +69,52 @@
     bridges.get(key).push(p);
   }
 
+  // Match primary markers only. Keep the full layout so positions never shift.
+  const keyTests = {
+    published: p => !isBook(p) && p.status === 'published',
+    working: p => p.status === 'working',
+    starred: p => p.starred,
+    book: p => isBook(p) && p.status === 'published',
+    planned: p => isBook(p) && p.status === 'planned',
+    shared: p => p.also
+  };
+  let activeKey = '';
+  const keyButtons = [...root.querySelectorAll('button[data-key]')];
+  const matchesKey = p => !activeKey || keyTests[activeKey](p);
+  const relatedWorks = (a,b) => (bridges.get(pair(a.id,b.id)) || []).filter(matchesKey);
+  function chooseKey(key) {
+    activeKey = activeKey === key ? '' : key;
+    hideTip();
+    for (const control of keyButtons) {
+      control.setAttribute('aria-pressed',String(control.dataset.key === activeKey));
+    }
+    for (const t of themes) {
+      const shown = t.works.filter(matchesKey);
+      for (const p of t.works) {
+        const dot = dotMap.get(p);
+        dot.disabled = !matchesKey(p);
+        dot.tabIndex = p === shown[0] ? 0 : -1;
+      }
+      for (const el of [t.label,t.bubble]) {
+        el.disabled = !shown.length;
+        el.setAttribute('aria-label',name(t) + ', ' + shown.length + (shown.length === 1 ? ' work' : ' works'));
+      }
+    }
+    const count = papers.filter(matchesKey).length;
+    find('.atlas-count').textContent = activeKey ? count + ' of ' + papers.length + ' works highlighted' : '';
+    find('.atlas-reset').hidden = !activeKey;
+    render(false);
+  }
+  for (const el of keyButtons) el.onclick = () => chooseKey(el.dataset.key);
+  find('.atlas-reset').onclick = () => {
+    const current = find('.atlas-key [aria-pressed="true"]');
+    chooseKey('');
+    current?.focus({preventScroll:true});
+  };
+  root.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && activeKey && !dialog.open && view !== 'papers') chooseKey('');
+  });
+
   const hideTip = () => {
     tip.hidden = true;
     chart.querySelector('.atlas-path.active')?.classList.remove('active');
@@ -122,7 +168,8 @@
     if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
   });
   function listWorks(t, second) {
-    const list = second ? bridges.get(pair(t.id,second.id)) : t.works;
+    const list = second ? relatedWorks(t,second) : t.works.filter(matchesKey);
+    if (!list.length) return;
     const title = second ? name(t) + ' × ' + name(second) : name(t);
     openPanel(title);
     body.prepend(make('p','atlas-meta', list.length + (list.length === 1 ? ' work' : ' works') + ' · ' + (list.at(-1).year === list[0].year ? list[0].year : list.at(-1).year + '–' + list[0].year)));
@@ -135,8 +182,8 @@
     if (!second) {
       const connections = make('div','atlas-tags');
       for (const other of themes) {
-        const shared = bridges.get(pair(t.id, other.id));
-        if (shared) connections.append(color(button('', 'With ' + other.short + ' (' + shared.length + ')', () => listWorks(t,other)),other));
+        const shared = relatedWorks(t,other);
+        if (shared.length) connections.append(color(button('', 'With ' + other.short + ' (' + shared.length + ')', () => listWorks(t,other)),other));
       }
       body.append(connections);
     } else {
@@ -156,12 +203,14 @@
       body.append(entry);
     }
   }
-  function showWork(p, list = byId[p.theme].works, previous = null) {
+  function showWork(p, list = byId[p.theme].works.filter(matchesKey), previous = null) {
     openPanel(p.title, previous);
     const tags = make('div','atlas-tags');
     for (const key of [p.theme,p.also].filter(Boolean)) {
       const t = byId[key];
-      tags.append(color(button('',name(t) + ' →', () => listWorks(t)),t));
+      const primary = byId[p.theme];
+      const target = t.works.some(matchesKey) ? () => listWorks(t) : () => listWorks(primary,t);
+      tags.append(color(button('',name(t) + ' →', target),t));
     }
     body.prepend(tags, make('p','atlas-meta',metadata(p)));
     if (p.subtitle) body.append(make('p','paper-subtitle',p.subtitle));
@@ -222,7 +271,8 @@
         if (!shift) return;
         e.preventDefault();
         const step = timeline && !chart.classList.contains('narrow') ? -shift : shift;
-        const next = dotMap.get(t.works[(i+step+t.works.length) % t.works.length]);
+        const shown = t.works.filter(matchesKey);
+        const next = dotMap.get(shown[(shown.indexOf(p)+step+shown.length) % shown.length]);
         for (const work of t.works) dotMap.get(work).tabIndex = -1;
         next.tabIndex = 0;
         next.focus();
@@ -265,7 +315,9 @@
       position(t.label,x,mobile ? row*rowHeight + 33 : (t.y < 200 ? y-radius-gap : y+radius+gap));
       points.forEach(([dx,dy],i) => position(dotMap.get(t.works[i]),x+dx,y+dy));
     }
-    for (const [key, list] of bridges) {
+    for (const [key, all] of bridges) {
+      const list = all.filter(matchesKey);
+      if (!list.length) continue;
       const [a,b] = key.split('--').map(k => byId[k]);
       const dx = b.x0-a.x0, dy = b.y0-a.y0, len = Math.hypot(dx,dy);
       const bend = (mobile ? 10 : 24) * (dy < 0 ? -1 : 1);
@@ -358,10 +410,9 @@
     chart.classList.toggle('timeline',timeline);
     chart.classList.toggle('narrow',mobile);
     chart.setAttribute('aria-label',timeline ? 'Works by year and theme' : 'Works grouped by theme');
-    find('.atlas-bridge').hidden = timeline;
     find('.atlas-help').textContent = timeline
-      ? 'Select a dot or book for details. Select a theme to see its works.'
-      : 'Select a dot or book for details, a theme for its works, or a line for shared works.';
+      ? 'Select a legend item to highlight works, or a marker to read more.'
+      : 'Select a legend item to highlight works. Thicker lines mean more shared works.';
     if (timeline) drawTimeline(width,mobile);
     else drawMap(width,mobile);
     for (const [el,[x,y]] of old) {
@@ -439,7 +490,7 @@
         if (match) count++;
       }
       find('.library-row [role=status]').textContent = count === papers.length
-        ? imageCount + ' works with figures or tables' : count + ' of ' + papers.length + ' works';
+        ? imageCount + ' works with figures, tables or panels' : count + ' of ' + papers.length + ' works';
       more.querySelector('span').textContent = extraCount() ? 'Filters (' + extraCount() + ')' : 'Filters';
       find('.lib-empty').hidden = count !== 0;
       clear.hidden = !(input.value || topic.value || extraCount());

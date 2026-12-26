@@ -43,6 +43,10 @@
 }
 .atlas-head { margin: 0 0 24px; }
 #atlas-heading { margin: 0 0 4px; font-size: clamp(36px,4vw,48px); line-height: 1.1; letter-spacing: -.01em; }
+h2#atlas-heading { text-wrap: balance; }
+@media (min-width: 651px) and (max-width: 768px) {
+  h2#atlas-heading { font-size: min(5.2vw, 36px); }
+}
 .atlas-summary { color: var(--quiet); font-size: 16px; }
 .atlas-switch { display: flex; padding: 4px; border: 1px solid #c9c4bd; border-radius: 32px; }
 .atlas-switch button {

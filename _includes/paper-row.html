@@ -1,11 +1,13 @@
-<article id="paper-{{ paper.scholar }}" class="paper-row">
+<article id="paper-{{ paper.scholar }}" class="paper-row{% unless paper.figure %} text-only{% endunless %}">
   {% include paper-figure.html %}
   <div class="paper-info">
-    <div class="paper-year">{{ paper.year }} · {% if paper.status == 'working' %}Working paper{% else %}Published{% endif %}</div>
+    <div class="paper-journal"><span class="paper-year">{{ paper.year }}</span> <span>{{ paper.venue | escape }}</span>{% if paper.status == 'working' %} <span>Working paper</span>{% endif %}</div>
     {% if include.selected %}<h3>{% else %}<h2>{% endif %}<a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a>{% if include.selected %}</h3>{% else %}</h2>{% endif %}
     <p class="paper-authors">{{ paper.authors | escape }}</p>
-    <p class="paper-journal">{{ paper.venue | escape }}{% if paper.globe %} · <a href="{{ '/visualizations/' | relative_url }}">Explore the globe →</a>{% endif %}</p>
-    <div class="paper-actions">{% include paper-access.html %}</div>
     <div class="paper-tags" aria-label="Keywords">{% for term in paper.keywords %}<a href="{{ '/research/' | relative_url }}?q={{ term | url_encode }}">{{ term | escape }}</a>{% endfor %}</div>
+    <div class="paper-actions">
+      {% include paper-access.html %}
+      {% if paper.globe %}<a href="{{ '/visualizations/' | relative_url }}">Explore the globe →</a>{% endif %}
+    </div>
   </div>
 </article>

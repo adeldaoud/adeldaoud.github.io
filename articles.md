@@ -14,7 +14,7 @@ permalink: /research/articles/
     <a href="#earth">Earth observation</a>
     <a href="#causal">Causal machine learning</a>
     <a href="#health">Disasters and health</a>
-    <a href="#scarcity">Political economy</a>
+    <a href="#scarcity">The Political Economy of Scarcity, Abundance, and Sufficiency</a>
   </nav>
 
   <section class="selected-group" id="imf">
@@ -54,7 +54,7 @@ permalink: /research/articles/
   </section>
 
   <section class="selected-group" id="scarcity">
-    <h2>Political economy · Scarcity, abundance, and sufficiency</h2>
+    <h2>The Political Economy of Scarcity, Abundance, and Sufficiency</h2>
     <p class="theme-blurb">Before the empirical work, a conceptual question motivated me. What do we actually mean by scarcity? These papers reconstruct the idea across economics and sociology, and connect it to abundance and sufficiency as alternative ways of relating human wants to available resources.</p>
     {% assign selection = site.data.research | where: 'selection', 'scarcity' | sort: 'position' %}
     {% for paper in selection %}

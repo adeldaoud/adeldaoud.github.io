@@ -10,7 +10,7 @@
   // Map coordinates in fractions of the width, then vertical positions in pixels.
   // Narrow screens use two columns. Short names label the mobile timeline.
   const themes = [
-    {id:'scarcity', name:'Political economy\nScarcity, abundance,\nand sufficiency', short:'Pol. economy', color:'#404f32', x:.122, y:145, mobile:[0,0]},
+    {id:'scarcity', name:'The Political Economy\nof Scarcity, Abundance,\nand Sufficiency', short:'Pol. economy', color:'#404f32', x:.122, y:145, mobile:[0,0]},
     {id:'poverty', name:'Global poverty\n& nutrition', short:'Poverty', color:'#dd9c6e', x:.369, y:138, mobile:[1,0]},
     {id:'aid', name:'The IMF &\ndevelopment aid', short:'IMF & aid', color:'#9b5031', x:.616, y:141, mobile:[1,1]},
     {id:'earth', name:'Computer vision,\nearth observation\n& poverty mapping', short:'Vision & EO', color:'#758452', x:.867, y:145, mobile:[1,2]},
@@ -19,14 +19,14 @@
     {id:'text', name:'Language models\n& text analysis', short:'Text & AI', color:'#705043', x:.774, y:311, mobile:[.5,3]}
   ];
   const byId = Object.fromEntries(themes.map(t => [t.id, t]));
-  const name = t => t.name.replace('Political economy\n', 'Political economy · ').replaceAll('\n',' ');
+  const name = t => t.name.replaceAll('\n',' ');
   const yearMin = papers.at(-1).year, yearMax = papers[0].year;
   const years = Array.from({length: yearMax - yearMin + 1}, (_,i) => yearMin + i);
   const chart = find('.atlas-chart'), tip = find('.atlas-tip');
   const dialog = find('dialog'), body = find('.atlas-body'), back = find('.atlas-back');
   let timeline = false;
   const heading = find('.atlas-summary');
-  heading.textContent = papers.length + ' selected works · ' + themes.length + ' themes · ' + yearMin + '–' + yearMax;
+  heading.textContent = papers.length + ' works · ' + themes.length + ' themes · ' + yearMin + '–' + yearMax;
   const make = (tag, cls, text) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -65,28 +65,6 @@
     bridges.get(key).push(p);
   }
 
-  // Related illustrations are deliberately attached to themes. A directly
-  // attributable figure can also appear on its own paper.
-  const figures = {
-    aid:['imf-child-poverty-map.png','Child poverty across countries in the IMF study. Daoud & Johansson (2019).'],
-    earth:['eo-satellite-composite.jpg','Landsat images of three Indian villages and their locations.'],
-    causal:['dag-blau-duncan.png','A model of how family background, education and occupation are related. Balgi et al. (2025).'],
-    effects:['imf-effect-histogram.png','Related study by Daoud & Johansson (2019). The dashed line marks the average estimated effect of IMF programmes on children’s poverty risk.']
-  };
-  function illustration(id) {
-    const [file, caption] = figures[id];
-    const figure = make('figure');
-    const img = make('img');
-    img.src = root.dataset.images + file;
-    img.alt = caption.split('. ')[0];
-    const credit = make('figcaption','',caption);
-    if (id === 'earth') {
-      credit.append(' ',link('Daoud et al. (2023), Fig. 2','https://doi.org/10.1007/s11205-023-03112-x'),
-        ' · ',link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'));
-    }
-    figure.append(img, credit);
-    return figure;
-  }
   const hideTip = () => {
     tip.hidden = true;
     chart.querySelector('.atlas-path.active')?.classList.remove('active');
@@ -144,7 +122,6 @@
     const title = second ? name(t) + ' × ' + name(second) : name(t);
     openPanel(title);
     body.prepend(make('p','atlas-meta', list.length + (list.length === 1 ? ' work' : ' works') + ' · ' + (list.at(-1).year === list[0].year ? list[0].year : list.at(-1).year + '–' + list[0].year)));
-    if (!second && figures[t.id]) body.append(illustration(t.id));
     const section = {aid:'imf',earth:'earth',causal:'causal',scarcity:'scarcity',health:'health'}[t.id];
     if (!second && section) {
       const row = make('p','atlas-meta');
@@ -392,7 +369,8 @@
     const values = {
       view:view === 'papers' ? '' : view,
       q:find('.library-search input').value.trim(), theme:find('.lib-topic').value,
-      status:find('.lib-status').value, pdf:find('.lib-pdf').value, sort:find('.lib-sort').value
+      status:find('.lib-status').value, pdf:find('.lib-pdf').value,
+      figures:find('.lib-figures').checked ? '1' : '', sort:find('.lib-sort').value
     };
     for (const [k,v] of Object.entries(values)) {
       if (!v || (k === 'sort' && v === 'featured')) url.searchParams.delete(k);
@@ -405,8 +383,15 @@
     const input = find('.library-search input'), topic = find('.lib-topic');
     const status = find('.lib-status'), order = find('.lib-sort'), clear = find('.lib-reset');
     const results = find('.library-results'), available = find('.lib-pdf');
+    const illustrated = find('.lib-figures'), more = find('.lib-more'), extras = find('#extra-filters');
+    function showFilters(show) {
+      extras.hidden = !show;
+      more.setAttribute('aria-expanded',String(show));
+    }
+    more.onclick = () => showFilters(extras.hidden);
     const fold = value => value.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'')
       .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    const imageCount = papers.filter(p=>p.figure).length;
     const records = papers.map(p => {
       const topics = [p.theme,p.also].filter(Boolean);
       const text = [p.title,p.authors,p.venue,p.year,p.url,...p.keywords,...topics.map(id=>name(byId[id]))];
@@ -419,6 +404,10 @@
       if ([...select.options].some(o=>o.value === initial)) select.value = initial;
     }
 
+    illustrated.checked = params.get('figures') === '1';
+    const extraCount = () => [status.value,available.value,illustrated.checked].filter(Boolean).length;
+    showFilters(extraCount() > 0);
+
     function filter() {
       const words = fold(input.value).split(/\s+/).filter(Boolean);
       let count = 0;
@@ -426,18 +415,24 @@
         const match = (!topic.value || topics.includes(topic.value))
           && (!status.value || status.value === p.status)
           && (!available.value || !!p.pdf === (available.value === '1'))
+          && (!illustrated.checked || p.figure)
           && words.every(word => haystack.includes(word));
         node.hidden = !match;
         if (match) count++;
       }
-      find('.library-row [role=status]').textContent = count + ' of ' + papers.length + ' works';
+      find('.library-row [role=status]').textContent = count === papers.length
+        ? imageCount + ' works with figures or tables' : count + ' of ' + papers.length + ' works';
+      more.querySelector('span').textContent = extraCount() ? 'Filters (' + extraCount() + ')' : 'Filters';
       find('.lib-empty').hidden = count !== 0;
-      clear.hidden = !(input.value || topic.value || status.value || available.value);
+      clear.hidden = !(input.value || topic.value || extraCount());
       saveState();
     }
     function sort() {
       records.sort(({p:a},{p:b}) => {
-        if (order.value === 'featured' && !!a.selection !== !!b.selection) return a.selection ? -1 : 1;
+        if (order.value === 'featured') {
+          const priority = p => p.featured || (p.selection ? 10 : 11);
+          if (priority(a) !== priority(b)) return priority(a) - priority(b);
+        }
         return (order.value === 'oldest' ? a.year-b.year : b.year-a.year) || a.title.localeCompare(b.title);
       });
       results.append(...records.map(r=>r.node));
@@ -445,11 +440,12 @@
     }
     input.oninput = filter;
     topic.onchange = filter;
-    status.onchange = available.onchange = filter;
+    status.onchange = available.onchange = illustrated.onchange = filter;
     order.onchange = sort;
     clear.onclick = () => {
       input.value = topic.value = status.value = '';
       available.value = '';
+      illustrated.checked = false;
       filter();
       input.focus();
     };
@@ -458,7 +454,8 @@
       if (!tag || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       input.value = tag.textContent;
-      topic.value = status.value = '';
+      topic.value = status.value = available.value = '';
+      illustrated.checked = false;
       filter();
       root.scrollIntoView({block:'start'});
     });

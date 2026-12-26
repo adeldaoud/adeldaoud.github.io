@@ -1,50 +1,19 @@
-{% assign f = paper.visual %}
 {% if paper.figure %}
+{% assign f = paper.figure %}
+{% assign images = '/assets/images/research/originals/' | relative_url %}
 <figure class="original-figure">
-  <a href="{{ '/assets/images/research/' | append: paper.figure.file | relative_url }}" target="_blank" rel="noopener" title="Open full-size figure">
-    <img src="{{ '/assets/images/research/' | append: paper.figure.file | relative_url }}" loading="lazy" alt="{{ paper.figure.alt | escape }}">
+  <a class="open-figure" href="{{ images }}{{ f.file }}" target="_blank" rel="noopener" title="Enlarge {{ f.label }}" aria-label="Enlarge {{ f.label }}. {{ f.alt | escape }}">
+    <img src="{{ images }}{% unless f.originalFile %}small/{% endunless %}{{ f.file }}" width="{{ f.width }}" height="{{ f.height }}" loading="lazy" decoding="async" alt="{{ f.alt | escape }}">
   </a>
-  <figcaption>{{ paper.figure.credit | escape }}{% if paper.figure.source %} · <a href="{{ paper.figure.source | escape }}">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% endif %}</figcaption>
-</figure>
-{% elsif f %}
-<figure class="study-figure study-{{ f.kind }}" data-topic="{{ paper.theme }}">
-  <figcaption>{{ f.title | escape }}</figcaption>
-  {% if f.kind == 'table' %}
-  <table aria-label="{{ f.title | escape }}"><tbody>
-    {% for row in f.rows %}<tr><th scope="row">{{ row[0] | escape }}</th><td>{{ row[1] | escape }}</td></tr>{% endfor %}
-  </tbody></table>
-  {% elsif f.kind == 'flow' %}
-  <ol>{% for step in f.rows %}<li>{{ step | escape }}</li>{% endfor %}</ol>
-  {% elsif f.kind == 'interval' %}
-    {% assign span = f.max | minus: f.min %}
-    {% assign zero = 0 | minus: f.min | times: 100.0 | divided_by: span %}
-    {% for row in f.rows %}
-      {% assign left = row[2] | minus: f.min | times: 100.0 | divided_by: span %}
-      {% assign right = row[3] | minus: f.min | times: 100.0 | divided_by: span %}
-      {% assign mid = row[1] | minus: f.min | times: 100.0 | divided_by: span %}
-      {% capture interval %}95% confidence interval from {{ row[2] }} to {{ row[3] }}{% endcapture %}
-      <div class="study-ci" title="{{ interval }}">
-        <span>{{ row[0] | escape }}</span>
-        <span class="study-track" role="img" aria-label="{{ interval }}" style="--zero:{{ zero }}%;--left:{{ left }}%;--right:{{ right }}%;--mid:{{ mid }}%"><i></i></span>
-        <b>{{ row[1] | replace: '-', '−' }}</b>
-      </div>
-    {% endfor %}
-    <div class="study-axis" aria-hidden="true"><span>{{ f.min | replace: '-', '−' }}</span>{% if f.min < 0 %}<span>0</span>{% endif %}<span>{{ f.max }}</span></div>
-  {% else %}
-    {% for row in f.rows %}
-    <div class="study-pair">
-      <span>{{ row[0] | escape }}</span>
-      {% case f.kind %}
-      {% when 'bars' %}
-      <b>{{ row[1] }}%</b><i aria-hidden="true" style="--value:{{ row[1] }}%"></i>
-      {% when 'balance' %}
-      <b aria-label="{{ row[1] }} units">{% for unit in (1..6) %}<i aria-hidden="true"{% if unit <= row[1] %} class="filled"{% endif %}></i>{% endfor %}</b>
-      {% else %}
-      <b>{{ row[1] | escape }}</b>
-      {% endcase %}
-    </div>
-    {% endfor %}
-  {% endif %}
-  <small>{{ f.note | escape }}</small>
+  <figcaption>
+    <a class="figure-enlarge" href="{{ images }}{{ f.file }}" target="_blank" rel="noopener" aria-label="Enlarge {{ f.label }} from {{ paper.title | escape }}">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M5 8h6M8 5v6m4 1 6 6"/></svg>{{ f.label }}
+    </a>
+    {% if f.fromPdf %}
+    <a class="figure-source" href="{{ paper.pdf | escape }}#page={{ f.page }}" target="_blank" rel="noopener">PDF p. {{ f.page }} ↗</a>
+    {% else %}
+    <a class="figure-source" href="{{ paper.url | escape }}" target="_blank" rel="noopener">Article{% if f.printedPage %} p. {{ f.printedPage }}{% endif %} ↗</a>
+    {% endif %}
+  </figcaption>
 </figure>
 {% endif %}

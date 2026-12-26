@@ -13,7 +13,7 @@
   const themes = [
     {id:'scarcity', name:'The Political Economy\nof Scarcity, Abundance,\nand Sufficiency', short:'Pol. economy', color:'#404f32', x:.122, y:145, mobile:[0,0]},
     {id:'poverty', name:'Global Poverty\nand Nutrition', short:'Poverty', color:'#dd9c6e', x:.369, y:138, mobile:[1,0]},
-    {id:'aid', name:'The Political Economy\nof Austerity and\nDevelopment Aid', short:'Austerity & aid', color:'#9b5031', x:.616, y:141, mobile:[1,1]},
+    {id:'public-policy', name:'The Political Economy\nof Public Policy, Poverty,\nInequality, and Development', short:'Public policy', color:'#9b5031', x:.616, y:141, mobile:[1,1]},
     {id:'health', name:'The Social Epidemiology\nof Disaster and\nPopulation Health', short:'Epidemiology', color:'#9d8981', x:.218, y:308, mobile:[0,1]},
     {id:'text', name:'Language Models\nand Text Analysis', short:'Text & AI', color:'#705043', x:.774, y:311, mobile:[.5,3]},
     {id:'causal', name:'The Application and\nDevelopment of Causal\nMachine Learning', short:'Causal ML', color:'#252821', x:.493, y:318, mobile:[0,2]},
@@ -61,7 +61,7 @@
 
   // A line counts works assigned to this pair of themes. It is not a citation.
   const bridges = new Map();
-  const pair = (a,b) => [a,b].sort().join('-');
+  const pair = (a,b) => [a,b].sort().join('--');
   for (const p of papers) {
     if (!p.also) continue;
     const key = pair(p.theme,p.also);
@@ -126,7 +126,7 @@
     const title = second ? name(t) + ' × ' + name(second) : name(t);
     openPanel(title);
     body.prepend(make('p','atlas-meta', list.length + (list.length === 1 ? ' work' : ' works') + ' · ' + (list.at(-1).year === list[0].year ? list[0].year : list.at(-1).year + '–' + list[0].year)));
-    const section = {aid:'imf',earth:'earth',causal:'causal',scarcity:'scarcity',health:'health'}[t.id];
+    const section = {'public-policy':'imf',earth:'earth',causal:'causal',scarcity:'scarcity',health:'health'}[t.id];
     if (!second && section) {
       const row = make('p','atlas-meta');
       row.append(link('Read the theme overview',root.dataset.articles + '#' + section));
@@ -266,7 +266,7 @@
       points.forEach(([dx,dy],i) => position(dotMap.get(t.works[i]),x+dx,y+dy));
     }
     for (const [key, list] of bridges) {
-      const [a,b] = key.split('-').map(k => byId[k]);
+      const [a,b] = key.split('--').map(k => byId[k]);
       const dx = b.x0-a.x0, dy = b.y0-a.y0, len = Math.hypot(dx,dy);
       const bend = (mobile ? 10 : 24) * (dy < 0 ? -1 : 1);
       const midX = (a.x0+b.x0)/2 - dy*bend/len, midY = (a.y0+b.y0)/2 + dx*bend/len;
@@ -373,6 +373,8 @@
   const library = find('#papers');
   const controls = [...root.querySelectorAll('[data-view]')];
   const params = new URLSearchParams(location.search);
+  // Preserve links shared before the public policy theme was renamed.
+  if (params.get('theme') === 'aid') params.set('theme','public-policy');
   let view = library ? 'papers' : 'map';
 
   function saveState() {

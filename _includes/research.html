@@ -51,5 +51,5 @@
     {% endfor %}
   {% endif %}
   <script type="application/json" id="atlas-works">{{ site.data.research | jsonify }}</script>
-  <script defer src="{{ '/assets/js/research.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/research.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </section>

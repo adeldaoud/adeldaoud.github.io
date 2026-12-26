@@ -52,15 +52,18 @@
       "width": 1661,
       "height": 1185,
       "page": 18,
-      "printedPage": 1223,
       "clip": [
         94.06,
         101.12,
         330.06,
         269.47
-      ]
+      ],
+      "fromPdf": true
     },
-    "starred": true
+    "starred": true,
+    "pdf": "/assets/papers/2010-robbins-and-malthus-on-scarcity.pdf",
+    "edition": "Published version",
+    "sourcePdf": "https://doi.org/10.1111/j.1536-7150.2010.00741.x"
   },
   {
     "scholar": "9yKSN-GCB0IC",
@@ -82,15 +85,18 @@
       "width": 1661,
       "height": 996,
       "page": 19,
-      "printedPage": 291,
       "clip": [
         63.47,
         82.29,
         394.18,
         280.65
-      ]
+      ],
+      "fromPdf": true
     },
-    "starred": true
+    "starred": true,
+    "pdf": "/assets/papers/2011-modus-vivendi-of-material-simplicity.pdf",
+    "edition": "Published version",
+    "sourcePdf": "https://doi.org/10.1080/00346764.2010.502832"
   },
   {
     "scholar": "qjMakFHDy7sC",
@@ -112,14 +118,17 @@
       "width": 1661,
       "height": 1587,
       "page": 16,
-      "printedPage": 616,
       "clip": [
         115.82,
         349.94,
         379.47,
         601.82
-      ]
-    }
+      ],
+      "fromPdf": true
+    },
+    "pdf": "/assets/papers/2011-students-want-formation.pdf",
+    "edition": "Published version",
+    "sourcePdf": "https://doi.org/10.1080/01425692.2011.578440"
   },
   {
     "scholar": "3fE2CSJIrl8C",
@@ -268,15 +277,18 @@
       "width": 1661,
       "height": 1519,
       "page": 5,
-      "printedPage": 212,
       "clip": [
         46.41,
         54.06,
         280.65,
         268.29
-      ]
+      ],
+      "fromPdf": true
     },
-    "starred": true
+    "starred": true,
+    "pdf": "/assets/papers/2018-unifying-studies-of-scarcity-abundance-and-sufficiency.pdf",
+    "edition": "Published version",
+    "sourcePdf": "https://doi.org/10.1016/j.ecolecon.2018.01.019"
   },
   {
     "scholar": "NhqRSupF_l8C",
@@ -437,18 +449,21 @@
       "width": 1661,
       "height": 582,
       "page": 6,
-      "printedPage": 24,
       "clip": [
         29.35,
         197.59,
         555.94,
         381.82
-      ]
+      ],
+      "fromPdf": true
     },
     "related": {
       "url": "https://www.gu.se/sites/default/files/2020-05/2012_9_Haller%C3%B6d_Rothstein_Daoud_Nandy.pdf",
       "label": "Earlier working paper · 70 countries"
-    }
+    },
+    "pdf": "/assets/papers/2013-bad-governance-and-poor-children.pdf",
+    "edition": "Published version",
+    "sourcePdf": "https://doi.org/10.1016/j.worlddev.2013.03.007"
   },
   {
     "scholar": "YOwf2qJgpHMC",
@@ -635,8 +650,12 @@
         264.65,
         542.41,
         433.39
-      ]
-    }
+      ],
+      "fromPdf": true
+    },
+    "pdf": "/assets/papers/2019-rising-food-prices-and-obesity-in-women.pdf",
+    "edition": "Published version",
+    "sourcePdf": "https://doi.org/10.1038/s41366-018-0178-y"
   },
   {
     "scholar": "NaGl4SEjCO4C",
@@ -672,7 +691,7 @@
   },
   {
     "scholar": "08ZZubdj9fEC",
-    "theme": "poverty",
+    "theme": "public-policy",
     "also": "causal",
     "year": 2026,
     "title": "To what extent do disadvantaged neighbourhoods mediate social assistance dependency? Evidence from Sweden",
@@ -682,7 +701,9 @@
     "url": "https://doi.org/10.1093/esr/jcaf016",
     "keywords": [
       "Sweden",
-      "Social assistance"
+      "Social assistance",
+      "Social policy",
+      "Neighbourhood effects"
     ],
     "pdf": "/assets/papers/2026-neighbourhoods-and-social-assistance.pdf",
     "sourcePdf": "https://research.chalmers.se/publication/546567/file/546567_Fulltext.pdf",
@@ -705,7 +726,7 @@
   },
   {
     "scholar": "NMxIlDl6LWMC",
-    "theme": "aid",
+    "theme": "public-policy",
     "also": "poverty",
     "year": 2017,
     "title": "Impact of International Monetary Fund programs on child health",
@@ -740,7 +761,7 @@
   },
   {
     "scholar": "O3NaXMp0MMsC",
-    "theme": "aid",
+    "theme": "public-policy",
     "year": 2019,
     "title": "Guns and butter? Military expenditure and health spending on the eve of the Arab Spring",
     "authors": "Adam P Coutts, Adel Daoud, Ali Fakih, Walid Marrouch, Bernhard Reinsberg",
@@ -771,7 +792,7 @@
   },
   {
     "scholar": "lSLTfruPkqcC",
-    "theme": "aid",
+    "theme": "public-policy",
     "year": 2019,
     "title": "The International Monetary Fund’s interventions in food and agriculture: An analysis of loans and conditions",
     "authors": "Adel Daoud, Bernhard Reinsberg, Alexander Kentikelenis, Thomas H. Stubbs, Lawrence Peter King",
@@ -804,7 +825,7 @@
   },
   {
     "scholar": "J_g5lzvAfSwC",
-    "theme": "aid",
+    "theme": "public-policy",
     "also": "poverty",
     "year": 2019,
     "title": "Structural adjustment, state capacity and child health: evidence from IMF programmes",
@@ -839,7 +860,7 @@
   },
   {
     "scholar": "EUQCXRtRnyEC",
-    "theme": "aid",
+    "theme": "public-policy",
     "also": "poverty",
     "year": 2020,
     "title": "The wealth of nations and the health of populations: A quasi-experimental design of the impact of sovereign debt crises on child mortality",
@@ -871,7 +892,7 @@
   },
   {
     "scholar": "p2g8aNsByqUC",
-    "theme": "aid",
+    "theme": "public-policy",
     "year": 2021,
     "title": "The International Monetary Fund’s intervention in education systems and its impact on children’s chances of completing school",
     "authors": "Adel Daoud",
@@ -902,7 +923,7 @@
   },
   {
     "scholar": "l7t_Zn2s7bgC",
-    "theme": "aid",
+    "theme": "public-policy",
     "year": 2022,
     "title": "IMF fairness: Calibrating the policies of the International Monetary Fund based on distributive justice",
     "authors": "Adel Daoud, Anders Herlitz, S. V. Subramanian",
@@ -936,7 +957,7 @@
   },
   {
     "scholar": "bnK-pcrLprsC",
-    "theme": "aid",
+    "theme": "public-policy",
     "also": "poverty",
     "year": 2024,
     "title": "The impact of austerity on children: Uncovering effect heterogeneity by political, economic, and family factors in low- and middle-income countries",
@@ -973,7 +994,7 @@
   },
   {
     "scholar": "uLbwQdceFCQC",
-    "theme": "aid",
+    "theme": "public-policy",
     "also": "earth",
     "year": 2026,
     "title": "Chinese vs. World Bank development projects: Insights from earth observation and computer vision on wealth gains in Africa, 2002–2013",
@@ -1008,7 +1029,7 @@
   },
   {
     "scholar": "fEOibwPWpKIC",
-    "theme": "aid",
+    "theme": "public-policy",
     "also": "earth",
     "year": 2026,
     "title": "Temporal Dynamics of Development Aid in Africa: Evidence from a Staggered Difference-in-Differences Study of China and World Bank Projects",
@@ -1456,14 +1477,17 @@
       "width": 1661,
       "height": 839,
       "page": 8,
-      "printedPage": 893,
       "clip": [
         51.12,
         66.41,
         533,
         309.47
-      ]
-    }
+      ],
+      "fromPdf": true
+    },
+    "pdf": "/assets/papers/2021-social-participation-and-depressive-symptoms.pdf",
+    "edition": "Published version",
+    "sourcePdf": "https://doi.org/10.1097/ede.0000000000001395"
   },
   {
     "scholar": "dshw04ExmUIC",
@@ -1618,14 +1642,17 @@
       "width": 1661,
       "height": 1111,
       "page": 7,
-      "printedPage": 7,
       "clip": [
         39.35,
         54.06,
         555.94,
         399.47
-      ]
-    }
+      ],
+      "fromPdf": true
+    },
+    "pdf": "/assets/papers/2019-predicting-womens-height.pdf",
+    "edition": "Published version",
+    "sourcePdf": "https://doi.org/10.1016/j.socscimed.2019.112486"
   },
   {
     "scholar": "P5F9QuxV20EC",
@@ -1877,7 +1904,7 @@
   {
     "scholar": "Tiz5es2fbqcC",
     "theme": "causal",
-    "also": "aid",
+    "also": "public-policy",
     "year": 2022,
     "title": "Counterfactual Analysis of the Impact of the IMF Program on Child Poverty in the Global-South Region using Causal-Graphical Normalizing Flows",
     "authors": "Sourabh Balgi, Jose M. Peña, Adel Daoud",
@@ -2441,7 +2468,7 @@
   {
     "scholar": "zA6iFVUQeVQC",
     "theme": "text",
-    "also": "aid",
+    "also": "public-policy",
     "year": 2019,
     "title": "Natural Language Processing in Policy Evaluation: Extracting Policy Conditions from IMF Loan Agreements.",
     "authors": "Joakim Åkerström, Adel Daoud, Richard Johansson",

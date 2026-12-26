@@ -12,10 +12,10 @@
   // The timeline moves from substantive research to methods, independent of first year.
   const themes = [
     {id:'scarcity', name:'The Political Economy\nof Scarcity, Abundance,\nand Sufficiency', short:'Pol. economy', color:'#404f32', x:.122, y:145, mobile:[0,0]},
-    {id:'poverty', name:'Global Poverty\nand Nutrition', short:'Poverty', color:'#dd9c6e', x:.369, y:138, mobile:[1,0]},
+    {id:'poverty-health', name:'Global Poverty, Health,\nand the Social Epidemiology\nof Disaster', short:'Poverty & health', color:'#dd9c6e', x:.369, y:145, mobile:[1,0]},
     {id:'public-policy', name:'The Political Economy\nof Public Policy, Poverty,\nInequality, and Development', short:'Public policy', color:'#9b5031', x:.616, y:141, mobile:[1,1]},
-    {id:'health', name:'The Social Epidemiology\nof Disaster and\nPopulation Health', short:'Epidemiology', color:'#9d8981', x:.218, y:308, mobile:[0,1]},
     {id:'text', name:'Language Models\nand Text Analysis', short:'Text & AI', color:'#705043', x:.774, y:311, mobile:[.5,3]},
+    {id:'statistics', name:'Data Science and\nSocial Statistics', short:'Statistics', color:'#886d63', x:.218, y:308, mobile:[0,1]},
     {id:'causal', name:'The Application and\nDevelopment of Causal\nMachine Learning', short:'Causal ML', color:'#252821', x:.493, y:318, mobile:[0,2]},
     {id:'earth', name:'Computer Vision,\nEarth Observation\nand Poverty Mapping', short:'Vision & EO', color:'#758452', x:.867, y:145, mobile:[1,2]}
   ];
@@ -173,7 +173,7 @@
     const title = second ? name(t) + ' × ' + name(second) : name(t);
     openPanel(title);
     body.prepend(make('p','atlas-meta', list.length + (list.length === 1 ? ' work' : ' works') + ' · ' + (list.at(-1).year === list[0].year ? list[0].year : list.at(-1).year + '–' + list[0].year)));
-    const section = {'public-policy':'imf',earth:'earth',causal:'causal',scarcity:'scarcity',health:'health'}[t.id];
+    const section = {'public-policy':'imf',earth:'earth',causal:'causal',scarcity:'scarcity','poverty-health':'health',statistics:'statistics'}[t.id];
     if (!second && section) {
       const row = make('p','atlas-meta');
       row.append(link('Read the theme overview',root.dataset.articles + '#' + section));
@@ -424,8 +424,9 @@
   const library = find('#papers');
   const controls = [...root.querySelectorAll('[data-view]')];
   const params = new URLSearchParams(location.search);
-  // Preserve links shared before the public policy theme was renamed.
+  // Keep links to earlier theme names usable.
   if (params.get('theme') === 'aid') params.set('theme','public-policy');
+  if (['poverty','health'].includes(params.get('theme'))) params.set('theme','poverty-health');
   let view = library ? 'papers' : 'map';
 
   function saveState() {
@@ -461,7 +462,7 @@
     const imageCount = papers.filter(p=>p.figure).length;
     const records = papers.map(p => {
       const topics = [p.theme,p.also].filter(Boolean);
-      const text = [p.title,p.subtitle || '',p.authors,p.venue,p.year,p.url,isBook(p) ? 'book' : '',p.dateLabel || '',...p.keywords,...topics.map(id=>name(byId[id]))];
+      const text = [p.title,p.subtitle || '',p.authors,p.venue,p.year,p.url,isBook(p) ? 'book' : '',p.dateLabel || '',...p.keywords,...(p.concepts || []),...topics.map(id=>name(byId[id]))];
       return {p,topics,haystack:fold(text.join(' ')),node:document.getElementById('paper-'+workId(p))};
     });
     for (const t of themes) topic.add(new Option(name(t),t.id));

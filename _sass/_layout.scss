@@ -246,3 +246,6 @@
     }
   }
 }
+
+// The sticky header stays above deep links from the research catalogue.
+.content-wrapper > h2[id] { scroll-margin-top: 10rem; }

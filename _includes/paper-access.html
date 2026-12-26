@@ -1,6 +1,6 @@
 {% if paper.kind == 'book' %}
-<a class="book-link" href="{{ paper.url | escape }}">{{ paper.linkLabel }} ↗</a>
-<a href="{{ '/research/books/' | relative_url }}#{{ paper.info }}">About the book →</a>
+<a class="book-link" href="{{ paper.url | escape }}">{{ paper.linkLabel }} {% if paper.info %}↗{% else %}→{% endif %}</a>
+{% if paper.info %}<a href="{{ '/research/books/' | relative_url }}#{{ paper.info }}">About the book →</a>{% endif %}
 {% else %}
 {% if paper.pdf %}
 <a class="paper-download" href="{{ paper.pdf | escape }}" target="_blank" rel="noopener" download{% if paper.canFetch %} data-save="Daoud-{{ paper.year }}-{{ paper.title | slugify | truncate: 64, '' }}.pdf"{% endif %} title="Download from the source. Some repositories open the PDF in a new tab.">

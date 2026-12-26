@@ -30,17 +30,19 @@ We have created a website for the book [planetarycausalinference.org](https://pl
 
 ## Trinity of Statistical Learning
 
-Together with Xiao-Li Meng, James Bailie, and Kyla Chasalow, we are writing course notes on Deep Statistics 288 that hopefully will turn into a book.
+**Planned for 2027**
 
-With the aim to enhance concomitantly the rigor and efficiency of data science for scientific inquires, deep statistics emphasizes principled systems thinking throughout the entire data science ecosystem, from data conception to their postmortem examination for scientific reproducibility and replicability.
+I am writing *Trinity of Statistical Learning* with Xiao-Li Meng, James Bailie and Kyla Chasalow. The book grew out of our Deep Statistics 288 course.
 
-This course introduces the trinity of multi-source, multi-phase, and multi-resolution statistical learning, and invites participants think through their implications and implementations in the context of AI and Earth Observations (EO) for sustainable human development.
+How can we combine household surveys and satellite images to study poverty? A survey describes the people who answered it. An image records what a satellite could see at a particular place and time. Connecting the two raises three statistical questions.
 
-Theoretically, the course contemplates many trade-offs for 'data science for science' such as data quality vs. quantity, data privacy vs. utility, statistical vs. computational efficiencies, inferential robustness vs. relevance.
+- **Multi-source learning.** What does each source measure, and whose circumstances might it miss?
+- **Multi-phase learning.** How do decisions about sampling, collecting and linking data affect the conclusions we can draw?
+- **Multi-resolution learning.** What can a pattern observed across neighbourhoods tell us about individual households?
 
-Practically, it scrutinizes issues such as conceptualizing and collecting complex socioeconomic data, handling messy survey and satellite data, assessing uncertainties with black-box learning, and contemplating causal implications from AI-EO data.
+We use examples from AI and Earth observation to examine how these choices affect prediction, uncertainty and causal inference. We also consider the trade-offs between data quality and quantity, privacy and usefulness, and statistical and computational efficiency.
 
-High-level overviews of topics such as data collection, messy data, data privacy, causality, uncertainty analysis, and deep learning are provided as needed.
+[Explore Data Science and Social Statistics]({{ '/research/' | relative_url }}?theme=statistics)
 
 ## Political Economy and Economic Sociology
 

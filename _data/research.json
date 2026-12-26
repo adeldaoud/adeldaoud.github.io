@@ -2,7 +2,7 @@
   {
     "scholar": "IjCSPb-OGe4C",
     "theme": "scarcity",
-    "also": "poverty",
+    "also": "poverty-health",
     "year": 2007,
     "title": "(Quasi)Scarcity and Global Hunger: A Sociological Critique of the Scarcity Postulate with an Attempt at Synthesis",
     "authors": "Adel Daoud",
@@ -297,7 +297,7 @@
   {
     "scholar": "NhqRSupF_l8C",
     "theme": "scarcity",
-    "also": "poverty",
+    "also": "poverty-health",
     "year": 2020,
     "title": "Entitlements and Capabilities",
     "authors": "Sanjay G. Reddy, Adel Daoud",
@@ -449,7 +449,7 @@
   },
   {
     "scholar": "u5HHmVD_uO8C",
-    "theme": "poverty",
+    "theme": "poverty-health",
     "year": 2013,
     "title": "Bad Governance and Poor Children: A Comparative Analysis of Government Efficiency and Severe Child Deprivation in 68 Low- and Middle-income Countries",
     "authors": "Bjørn Halleröd, Bo Rothstein, Adel Daoud, Shailen Nandy",
@@ -485,7 +485,7 @@
   },
   {
     "scholar": "YOwf2qJgpHMC",
-    "theme": "poverty",
+    "theme": "poverty-health",
     "year": 2015,
     "title": "Quality of Governance, Corruption and Absolute Child Poverty in India",
     "authors": "Adel Daoud",
@@ -515,8 +515,7 @@
   },
   {
     "scholar": "-f6ydRqryjwC",
-    "theme": "poverty",
-    "also": "health",
+    "theme": "poverty-health",
     "year": 2016,
     "title": "What Is the Association between Absolute Child Poverty, Poor Governance, and Natural Disasters? A Global Comparison of Some of the Realities of Climate Change",
     "authors": "Adel Daoud, Bjørn Halleröd, Debarati Guha‐Sapir",
@@ -545,11 +544,13 @@
         525.35
       ]
     },
-    "starred": true
+    "starred": true,
+    "selection": "health",
+    "position": 0
   },
   {
     "scholar": "Wp0gIr-vW9MC",
-    "theme": "poverty",
+    "theme": "poverty-health",
     "year": 2016,
     "title": "Examining the changing profile of undernutrition in the context of food price rises and greater inequality",
     "authors": "Shailen Nandy, Adel Daoud, David Gordon",
@@ -580,8 +581,7 @@
   },
   {
     "scholar": "BqipwSGYUEgC",
-    "theme": "poverty",
-    "also": "health",
+    "theme": "poverty-health",
     "year": 2018,
     "title": "The association of minimum wage change on child nutritional status in LMICs: A quasi-experimental multi-country study",
     "authors": "Ninez A. Ponce, Riti Shimkhada, Amy Raub, Adel Daoud, Arijit Nandi, Linda Richter, Jody S. Heymann",
@@ -611,7 +611,7 @@
   },
   {
     "scholar": "RYcK_YlVTxYC",
-    "theme": "poverty",
+    "theme": "poverty-health",
     "also": "causal",
     "year": 2019,
     "title": "The influence of maternal agency on severe child undernutrition in conflict-ridden Nigeria: Modeling heterogeneous treatment effects with machine learning",
@@ -644,8 +644,7 @@
   },
   {
     "scholar": "ns9cj8rnVeAC",
-    "theme": "poverty",
-    "also": "health",
+    "theme": "poverty-health",
     "year": 2019,
     "title": "The impact of rising food prices on obesity in women: a longitudinal analysis of 31 low-income and middle-income countries from 2000 to 2014",
     "authors": "Annalijn Conklin, Adel Daoud, Riti Shimkhada, Ninez A. Ponce",
@@ -677,7 +676,7 @@
   },
   {
     "scholar": "NaGl4SEjCO4C",
-    "theme": "poverty",
+    "theme": "poverty-health",
     "year": 2019,
     "title": "Implications of the Politics of Caste and Class for Child Poverty in India",
     "authors": "Adel Daoud, Shailen Nandy",
@@ -745,7 +744,7 @@
   {
     "scholar": "NMxIlDl6LWMC",
     "theme": "public-policy",
-    "also": "poverty",
+    "also": "poverty-health",
     "year": 2017,
     "title": "Impact of International Monetary Fund programs on child health",
     "authors": "Adel Daoud, Elias Nosrati, Bernhard Reinsberg, Alexander Kentikelenis, Thomas H. Stubbs, Lawrence Peter King",
@@ -844,7 +843,7 @@
   {
     "scholar": "J_g5lzvAfSwC",
     "theme": "public-policy",
-    "also": "poverty",
+    "also": "poverty-health",
     "year": 2019,
     "title": "Structural adjustment, state capacity and child health: evidence from IMF programmes",
     "authors": "Adel Daoud, Bernhard Reinsberg",
@@ -879,7 +878,7 @@
   {
     "scholar": "EUQCXRtRnyEC",
     "theme": "public-policy",
-    "also": "poverty",
+    "also": "poverty-health",
     "year": 2020,
     "title": "The wealth of nations and the health of populations: A quasi-experimental design of the impact of sovereign debt crises on child mortality",
     "authors": "Adel Daoud",
@@ -976,7 +975,7 @@
   {
     "scholar": "bnK-pcrLprsC",
     "theme": "public-policy",
-    "also": "poverty",
+    "also": "poverty-health",
     "year": 2024,
     "title": "The impact of austerity on children: Uncovering effect heterogeneity by political, economic, and family factors in low- and middle-income countries",
     "authors": "Adel Daoud, Fredrik D. Johansson",
@@ -1477,7 +1476,7 @@
   },
   {
     "scholar": "nb7KW1ujOQ8C",
-    "theme": "health",
+    "theme": "poverty-health",
     "year": 2021,
     "title": "Estimating the Impact of Sustained Social Participation on Depressive Symptoms in Older Adults",
     "authors": "Koichiro Shiba, Jacqueline M. Torres, Adel Daoud, Kosuke Inoue, Satoru Kanamori, Taishi Tsuji, Masamitsu Kamada, Katsunori Kondo, Ichiro I. Kawachi",
@@ -1509,7 +1508,7 @@
   },
   {
     "scholar": "dshw04ExmUIC",
-    "theme": "health",
+    "theme": "poverty-health",
     "also": "causal",
     "year": 2021,
     "title": "Heterogeneity in cognitive disability after a major disaster: A natural experiment study",
@@ -1545,7 +1544,7 @@
   },
   {
     "scholar": "B3FOqHPlNUQC",
-    "theme": "health",
+    "theme": "poverty-health",
     "year": 2022,
     "title": "Long-Term Associations between Disaster-Related Home Loss and Health and Well-Being of Older Survivors: Nine Years after the 2011 Great East Japan Earthquake and Tsunami",
     "authors": "Koichiro Shiba, Hiroyuki Hikichi, Sakurako Shiba Okuzono, Tyler J. VanderWeele, Mariana C Arcaya, Adel Daoud, Richard Gregory Cowden, Aki Yazawa, David T. Zhu, Jun Aida, Katsunori Kondo, Ichiro I. Kawachi",
@@ -1578,7 +1577,7 @@
   },
   {
     "scholar": "OU6Ihb5iCvQC",
-    "theme": "health",
+    "theme": "poverty-health",
     "also": "causal",
     "year": 2022,
     "title": "Uncovering heterogeneous associations of disaster‐related traumatic experiences with subsequent mental health problems: A machine learning approach",
@@ -1611,7 +1610,7 @@
   },
   {
     "scholar": "8AbLer7MMksC",
-    "theme": "health",
+    "theme": "poverty-health",
     "also": "causal",
     "year": 2023,
     "title": "Uncovering Heterogeneous Associations Between Disaster-Related Trauma and Subsequent Functional Limitations: A Machine-Learning Approach",
@@ -1642,7 +1641,7 @@
   },
   {
     "scholar": "rO6llkc54NcC",
-    "theme": "health",
+    "theme": "poverty-health",
     "year": 2019,
     "title": "Predicting women's height from their socioeconomic status: A machine learning approach",
     "authors": "Adel Daoud, Rockli Kim, S. V. Subramanian",
@@ -1674,7 +1673,7 @@
   },
   {
     "scholar": "P5F9QuxV20EC",
-    "theme": "health",
+    "theme": "poverty-health",
     "also": "causal",
     "year": 2021,
     "title": "A scoping review on the use of machine learning in research on social determinants of health: Trends and research prospects",
@@ -1708,7 +1707,7 @@
   },
   {
     "scholar": "fPk4N6BV_jEC",
-    "theme": "health",
+    "theme": "poverty-health",
     "year": 2019,
     "title": "North–South inequities in research collaboration in humanitarian and conflict contexts",
     "authors": "Abla Mehio Sibai, Anthony Rizk, Adam P Coutts, Ghinwa Monzer, Adel Daoud, Richard J. Sullivan, Bayard Roberts, Lokman I. Meho, Fouad M. Fouad, Jocelyn DeJong",
@@ -1740,7 +1739,7 @@
   },
   {
     "scholar": "D_sINldO8mEC",
-    "theme": "causal",
+    "theme": "statistics",
     "year": 2023,
     "title": "Statistical Modeling: The Three Cultures",
     "authors": "Adel Daoud, Devdatt P. Dubhashi",
@@ -1754,8 +1753,8 @@
     "pdf": "https://arxiv.org/pdf/2012.04570",
     "canFetch": true,
     "edition": "Preprint",
-    "selection": "causal",
-    "position": 2,
+    "selection": "statistics",
+    "position": 1,
     "featured": 7,
     "figure": {
       "file": "2023-statistical-modeling-the-three-cultures-f1.jpg",
@@ -1873,7 +1872,7 @@
   },
   {
     "scholar": "UxriW0iASnsC",
-    "theme": "causal",
+    "theme": "statistics",
     "year": 2021,
     "title": "Melting together prediction and inference",
     "authors": "Adel Daoud, Devdatt P. Dubhashi",
@@ -1899,7 +1898,9 @@
         451.24,
         210.65
       ]
-    }
+    },
+    "selection": "statistics",
+    "position": 2
   },
   {
     "scholar": "XiVPGOgt02cC",
@@ -1972,7 +1973,7 @@
   },
   {
     "scholar": "b0M2c_1WBrUC",
-    "theme": "causal",
+    "theme": "statistics",
     "year": 2020,
     "title": "Learning from age–period–cohort data",
     "authors": "Ethan Fosse, Christopher Winship, Adel Daoud",
@@ -2348,7 +2349,7 @@
   },
   {
     "scholar": "_Re3VWB3Y0AC",
-    "theme": "causal",
+    "theme": "statistics",
     "year": 2025,
     "title": "Beyond Interaction Effects: Two Logics for Studying Population Inequalities",
     "authors": "Adel Daoud",
@@ -2375,7 +2376,8 @@
         539.47,
         404.76
       ]
-    }
+    },
+    "also": "causal"
   },
   {
     "scholar": "W5xh706n7nkC",
@@ -2738,5 +2740,29 @@
     "alt": "Planetary Causal Inference book illustration from the official website",
     "linkLabel": "Book website",
     "info": "planetary-causal-inference"
+  },
+  {
+    "id": "trinity-of-statistical-learning",
+    "kind": "book",
+    "theme": "statistics",
+    "year": 2027,
+    "title": "Trinity of Statistical Learning",
+    "authors": "Adel Daoud, Xiao-Li Meng, James Bailie and Kyla Chasalow",
+    "venue": "Deep Statistics 288",
+    "status": "planned",
+    "dateLabel": "Planned for 2027",
+    "url": "https://www.adeldaoud.com/research/books/#trinity-of-statistical-learning",
+    "keywords": [
+      "Statistical learning",
+      "Data science",
+      "Social statistics",
+      "Earth observation"
+    ],
+    "concepts": [
+      "Multi-source",
+      "Multi-phase",
+      "Multi-resolution"
+    ],
+    "linkLabel": "About the book"
   }
 ]

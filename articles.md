@@ -12,8 +12,9 @@ permalink: /research/articles/
   <nav class="selected-index" aria-label="Selected research themes">
     <a href="#imf">The IMF</a>
     <a href="#earth">Earth observation</a>
+    <a href="#statistics">Data Science and Social Statistics</a>
     <a href="#causal">Causal machine learning</a>
-    <a href="#health">Disasters and health</a>
+    <a href="#health">Poverty, health and disasters</a>
     <a href="#scarcity">The Political Economy of Scarcity, Abundance, and Sufficiency</a>
   </nav>
 
@@ -35,6 +36,15 @@ permalink: /research/articles/
     {% endfor %}
   </section>
 
+  <section class="selected-group" id="statistics">
+    <h2>Data Science and Social Statistics</h2>
+    <p class="theme-blurb">When can a model that predicts an outcome also help us explain it? These papers examine how the question we ask shapes the data we need, the assumptions we make and the conclusions we can draw.</p>
+    {% assign selection = site.data.research | where: 'selection', 'statistics' | sort: 'position' %}
+    {% for paper in selection %}
+      {% include paper-row.html selected=true %}
+    {% endfor %}
+  </section>
+
   <section class="selected-group" id="causal">
     <h2>Causal machine learning</h2>
     <p class="theme-blurb">Much of my methodological work asks how machine learning can serve causal questions rather than mere prediction. These papers develop tools for encoding causal assumptions as graphs, estimating heterogeneous effects, and clarifying when learned models can and cannot support causal claims.</p>
@@ -45,8 +55,8 @@ permalink: /research/articles/
   </section>
 
   <section class="selected-group" id="health">
-    <h2>Disasters, austerity, and uneven effects</h2>
-    <p class="theme-blurb">An average effect summarizes a whole population in a single number, which can obscure real differences between people. Using machine learning to estimate effects at the individual level, these studies examine how the consequences of disasters and austerity vary from person to person, and how to recover that variation from data.</p>
+    <h2>Global Poverty, Health, and the Social Epidemiology of Disaster</h2>
+    <p class="theme-blurb">Who is most likely to lose a home, go hungry or fall ill after a disaster? My co-authors and I study how poverty and public policy shape these risks, from child deprivation across countries to the long-term health of people who lost their homes in Japan.</p>
     {% assign selection = site.data.research | where: 'selection', 'health' | sort: 'position' %}
     {% for paper in selection %}
       {% include paper-row.html selected=true %}
